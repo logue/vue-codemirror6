@@ -1,7 +1,8 @@
 import { type App, defineComponent, h } from 'vue';
 
-import { codeMirrorEmits, codeMirrorProps, useCodeMirror } from '@/composables/useCodeMirror';
-import { Meta } from '@/types/Meta';
+import { useCodeMirror } from '@/composables/useCodeMirror';
+import { codeMirrorEmits } from '@/types/CodeMirrorEmits';
+import { codeMirrorProps } from '@/types/CodeMirrorProps';
 
 /** CodeMirror Component */
 const component = defineComponent({
@@ -60,4 +61,6 @@ const installCodeMirror = (app: App): void => {
   app.component('CodeMirror', component);
 };
 export type { CodeMirrorExposed } from '@/types/CodeMirrorExposed';
-export { component as default, installCodeMirror as install, Meta };
+export { component as default, installCodeMirror as install };
+
+export { Meta } from '@/types/Meta';

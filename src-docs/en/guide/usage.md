@@ -38,7 +38,7 @@ Instead of `v-model`, you can place the initial text inside the component. Only 
 </script>
 
 <template>
-  <code-mirror basic readonly :lang="json()" :linter="jsonParseLinter()">
+  <code-mirror basic readonly :language="json()" :linter="jsonParseLinter()">
     <pre>
 {
   "key": "value"

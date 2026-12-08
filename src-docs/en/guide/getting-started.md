@@ -47,7 +47,7 @@ Use `minimal` instead of `basic` for [`minimalSetup`](https://codemirror.net/doc
 
 ## Adding a language
 
-Pass a `LanguageSupport` object to the `lang` prop to enable syntax highlighting:
+Pass a `LanguageSupport` object to the `language` prop to enable syntax highlighting:
 
 ```vue
 <script lang="ts" setup vapor>
@@ -56,11 +56,11 @@ Pass a `LanguageSupport` object to the `lang` prop to enable syntax highlighting
   import CodeMirror from 'vue-codemirror6';
 
   const value = ref('console.log("Hello, World!");');
-  const lang = javascript();
+  const language = javascript();
 </script>
 
 <template>
-  <code-mirror v-model="value" basic :lang="lang" />
+  <code-mirror v-model="value" basic :language="language" />
 </template>
 ```
 
@@ -125,7 +125,7 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
 </script>
 
 <div id="app">
-  <code-mirror v-model="value" basic :lang="lang"></code-mirror>
+  <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
 
 <script type="module">
@@ -137,8 +137,8 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
     components: { CodeMirror },
     setup() {
       const value = ref('console.log("Hello, CodeMirror!");');
-      const lang = javascript();
-      return { value, lang };
+      const language = javascript();
+      return { value, language };
     }
   }).mount('#app');
 </script>

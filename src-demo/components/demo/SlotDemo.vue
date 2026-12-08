@@ -15,7 +15,7 @@
     basic
     readonly
     :dark="dark"
-    :lang="json()"
+    :language="json()"
     :linter="jsonParseLinter()"
   >
     <pre>{

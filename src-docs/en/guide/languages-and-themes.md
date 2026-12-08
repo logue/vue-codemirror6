@@ -6,18 +6,18 @@ description: Configure syntax highlighting, linters, the lint gutter, themes, da
 
 ## Languages
 
-Install a language package and pass its `LanguageSupport` object to `lang`:
+Install a language package and pass its `LanguageSupport` object to `language`:
 
 ```vue
 <script lang="ts" setup vapor>
   import { markdown } from '@codemirror/lang-markdown';
   import CodeMirror from 'vue-codemirror6';
 
-  const lang = markdown();
+  const language = markdown();
 </script>
 
 <template>
-  <code-mirror basic wrap :lang="lang" />
+  <code-mirror basic wrap :language="language" />
 </template>
 ```
 
@@ -96,7 +96,7 @@ Pass a [`LintSource`](https://codemirror.net/docs/ref/#lint.LintSource) to `lint
 </script>
 
 <template>
-  <code-mirror v-model="value" basic gutter :lang="json()" :linter="jsonParseLinter()" />
+  <code-mirror v-model="value" basic gutter :language="json()" :linter="jsonParseLinter()" />
 </template>
 ```
 
@@ -182,7 +182,7 @@ Any CodeMirror [`Extension`](https://codemirror.net/docs/ref/#state.Extension) c
 ```
 
 :::info
-`lang` and `linter` could also be passed through `extensions`. They are separate props for type safety and for compatibility with earlier versions.
+`language` and `linter` could also be passed through `extensions`. They are separate props for type safety and for compatibility with earlier versions.
 :::
 
 When props change, the component reconfigures the editor automatically. If you change something the component cannot detect, call `forceReconfigure()` on the instance.

@@ -35,7 +35,7 @@ describe.skipIf(!existsSync(wcPath) || !existsSync(wcAutoPath))(
     };
 
     beforeAll(() => {
-      window.addEventListener('error', onError);
+      globalThis.addEventListener('error', onError);
     });
 
     afterEach(() => {

@@ -121,7 +121,7 @@
           readonly
           wrap
           :dark="dark"
-          :lang="vue()"
+          :language="vue()"
         />
       </cds-column>
     </cds-grid>
@@ -155,7 +155,14 @@
       </cds-column>
       <cds-column sm="4" md="8" lg="8">
         <h3>Source</h3>
-        <code-mirror :model-value="sources.slot" basic readonly wrap :dark="dark" :lang="vue()" />
+        <code-mirror
+          :model-value="sources.slot"
+          basic
+          readonly
+          wrap
+          :dark="dark"
+          :language="vue()"
+        />
       </cds-column>
     </cds-grid>
   </section>
@@ -198,7 +205,14 @@
       </cds-column>
       <cds-column sm="4" md="8" lg="16">
         <h3>Source</h3>
-        <code-mirror :model-value="sources.linter" basic readonly wrap :dark="dark" :lang="vue()" />
+        <code-mirror
+          :model-value="sources.linter"
+          basic
+          readonly
+          wrap
+          :dark="dark"
+          :language="vue()"
+        />
       </cds-column>
     </cds-grid>
   </section>
@@ -251,7 +265,7 @@
           readonly
           wrap
           :dark="dark"
-          :lang="vue()"
+          :language="vue()"
         />
       </cds-column>
     </cds-grid>
@@ -292,7 +306,14 @@
       </cds-column>
       <cds-column sm="4" md="8" lg="8">
         <h3>Source</h3>
-        <code-mirror :model-value="sources.keymap" basic readonly wrap :dark="dark" :lang="vue()" />
+        <code-mirror
+          :model-value="sources.keymap"
+          basic
+          readonly
+          wrap
+          :dark="dark"
+          :language="vue()"
+        />
       </cds-column>
     </cds-grid>
   </section>

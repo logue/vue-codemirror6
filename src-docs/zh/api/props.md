@@ -39,7 +39,8 @@ description: vue-codemirror6 组件支持的全部 props,包括类型、默认�
 
 | Prop            | 类型              | 默认值      | 说明                                                                                          |
 | --------------- | ----------------- | ----------- | --------------------------------------------------------------------------------------------- |
-| `lang`          | `LanguageSupport` | `undefined` | 语法高亮的语言。参见 [语言列表](https://codemirror.net/#languages)。                          |
+| `language`      | `LanguageSupport` | `undefined` | 语法高亮的语言。参见 [语言列表](https://codemirror.net/#languages)。                          |
+| `lang`          | `LanguageSupport` | `undefined` | **已弃用。** 与 HTML 的 `lang` 属性冲突,请改用 `language`。                                   |
 | `linter`        | `LintSource`      | `undefined` | 代码检查源,例如 `jsonParseLinter()` 或 `esLint(...)`。                                        |
 | `linter-config` | `object`          | `{}`        | [代码检查配置](https://codemirror.net/docs/ref/#lint.linter^config)。                         |
 | `force-linting` | `boolean`         | `false`     | 立即运行代码检查。参见 [`forceLinting`](https://codemirror.net/docs/ref/#lint.forceLinting)。 |

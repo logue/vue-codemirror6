@@ -103,8 +103,8 @@ Both entries can be used without a bundler by loading the ESM files from jsDeliv
 
   const editor = document.querySelector('code-mirror');
   editor.basic = true;
-  editor.lang = javascript();
-  editor.modelValue = 'console.log("Hello, CodeMirror!");';
+  editor.language = javascript();
+  editor.value = 'console.log("Hello, CodeMirror!");';
 </script>
 ```
 
@@ -125,7 +125,7 @@ CodeMirror stops working when two copies of `@codemirror/state` (or other `@code
 ## Setting props
 
 - **Primitive props** (`string`, `boolean`, `number`) can be set as attributes or as DOM properties.
-- **Object, array, and function props** (`lang`, `linter`, `extensions`, `theme`, `keymap`, …) can only be set as DOM properties.
+- **Object, array, and function props** (`language`, `linter`, `extensions`, `theme`, `keymap`, …) can only be set as DOM properties.
 
 Set properties before the element is connected to apply them on the first render:
 
@@ -134,11 +134,22 @@ import { javascript } from '@codemirror/lang-javascript';
 
 const element = document.createElement('code-mirror');
 element.setAttribute('readonly', '');
-element.modelValue = 'const x = 1;';
-element.lang = javascript();
+element.value = 'const x = 1;';
+element.language = javascript();
 
 document.body.append(element);
 ```
+
+## Reading and writing the value
+
+Use the `value` property to read and write the text, as with `<textarea>`. It always returns the current content, including edits made by the user:
+
+```ts
+element.value = 'const y = 2;';
+console.log(element.value);
+```
+
+`value` is a DOM property of the custom element only; there is no `value` attribute. In the Vue component, use `v-model`.
 
 ## Events
 

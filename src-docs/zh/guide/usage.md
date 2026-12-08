@@ -38,7 +38,7 @@ description: vue-codemirror6 的日常用法:v-model、插槽内容、只读与�
 </script>
 
 <template>
-  <code-mirror basic readonly :lang="json()" :linter="jsonParseLinter()">
+  <code-mirror basic readonly :language="json()" :linter="jsonParseLinter()">
     <pre>
 {
   "key": "value"

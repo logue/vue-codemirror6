@@ -1,9 +1,8 @@
 import { indentWithTab } from '@codemirror/commands';
-import { indentUnit, type LanguageSupport } from '@codemirror/language';
+import { indentUnit } from '@codemirror/language';
 import {
   type Diagnostic,
   forceLinting,
-  type LintSource,
   linter,
   diagnosticCount as linterDiagnosticCount,
   lintGutter
@@ -13,7 +12,6 @@ import {
   EditorSelection,
   EditorState,
   type Extension,
-  type SelectionRange,
   StateEffect,
   type StateField,
   type Text,
@@ -30,11 +28,9 @@ import { basicSetup, minimalSetup } from 'codemirror';
 import {
   type ComputedRef,
   computed,
-  type ExtractPropTypes,
   nextTick,
   onMounted,
   onUnmounted,
-  type PropType,
   type Ref,
   ref,
   type ShallowRef,
@@ -43,343 +39,10 @@ import {
   watch
 } from 'vue';
 
-import type { StyleSpec } from 'style-mod';
+import type { CodeMirrorEmit } from '@/types/CodeMirrorEmits';
+import type { CodeMirrorProps } from '@/types/CodeMirrorProps';
 
-/** `CodeMirror` component props definition. */
-export const codeMirrorProps = {
-  /** Model value */
-  modelValue: {
-    type: String as PropType<string | Text>,
-    default: ''
-  },
-  /**
-   * Theme
-   *
-   * @see {@link https://codemirror.net/docs/ref/#view.EditorView^theme}
-   */
-  theme: {
-    type: Object as PropType<Record<string, StyleSpec>>,
-    default: () => {
-      return {};
-    }
-  },
-  /** Dark Mode */
-  dark: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Use Basic Setup
-   *
-   * This will enable the basic setup for the editor.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#codemirror.basicSetup}
-   */
-  basic: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Use Minimal Setup (The basic setting has priority.)
-   *
-   * @see {@link https://codemirror.net/docs/ref/#codemirror.minimalSetup}
-   */
-  minimal: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Placeholder
-   *
-   * @see {@link https://codemirror.net/docs/ref/#view.placeholder}
-   */
-  placeholder: {
-    type: String as PropType<string | HTMLElement>,
-    default: undefined
-  },
-  /**
-   * Line wrapping
-   *
-   * An extension that enables line wrapping in the editor (by setting CSS white-space to pre-wrap in the content).
-   *
-   * @see {@link https://codemirror.net/docs/ref/#view.EditorView%5ElineWrapping}
-   */
-  wrap: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Allow tab key indent.
-   *
-   * This will enable the tab key to indent the current line or selection.
-   *
-   * @see {@link https://codemirror.net/examples/tab/}
-   */
-  tab: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Tab character
-   *
-   * This is the unit of indentation used when the editor is configured to indent with tabs.
-   * It is also used to determine the size of the tab character when the editor is configured to use tabs for indentation..
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.EditorState^indentUnit}
-   */
-  indentUnit: {
-    type: String,
-    default: undefined
-  },
-  /**
-   * Allow Multiple Selection.
-   *
-   * This allows the editor to have multiple selections at the same time.
-   * This is useful for editing multiple parts of the document at once.
-   * If this is set to true, the editor will allow multiple selections.
-   * If this is set to false, the editor will only allow a single selection.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.EditorState^allowMultipleSelections}
-   */
-  allowMultipleSelections: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Tab size
-   *
-   * This is the number of spaces that a tab character represents in the editor.
-   * It is used to determine the size of the tab character when the editor is configured to use tabs for indentation.
-   * If this is set to a number, the editor will use that number of spaces for each tab character.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.EditorState^tabSize}
-   */
-  tabSize: {
-    type: Number,
-    default: undefined
-  },
-  /**
-   * Set line break (separetor) char.
-   *
-   * This is the character that is used to separate lines in the editor.
-   * It is used to determine the line break character when the editor is configured to use a specific line break character.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.EditorState^lineSeparator}
-   */
-  lineSeparator: {
-    type: String,
-    default: undefined
-  },
-  /**
-   * Readonly
-   *
-   * This is a CodeMirror Facet that allows you to set the editor to read-only mode.
-   * When this is set to true, the editor will not allow any changes to be made to the document.
-   * This is useful for displaying code that should not be edited, such as documentation or examples.
-   * If this is set to false, the editor will allow changes to be made to the document.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.EditorState^readOnly}
-   */
-  readonly: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Disable input.
-   *
-   * This is the reversed value of the CodeMirror editable.
-   * Similar to `readonly`, but setting this value to true disables dragging.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#view.EditorView^editable}
-   */
-  disabled: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Additional Extension
-   *
-   * You can use this to add any additional extensions that you want to use in the editor.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.Extension}
-   */
-  extensions: {
-    type: Array as PropType<Extension[]>,
-    default: () => {
-      return [];
-    }
-  },
-  /**
-   * Language Phreses
-   *
-   * This is a CodeMirror Facet that allows you to define custom phrases for the editor.
-   * It can be used to override default phrases or add new ones.
-   * This is useful for translating the editor to different languages or for customizing the editor's UI.
-   *
-   * @see {@link https://codemirror.net/examples/translate/}
-   */
-  phrases: {
-    type: Object as PropType<Record<string, string>>,
-    default: undefined
-  },
-  /**
-   * CodeMirror Language
-   *
-   * This is a CodeMirror Facet that allows you to define the language of the editor.
-   * It can be used to enable syntax highlighting and other language-specific features.
-   * It is useful for displaying code in a specific language, such as JavaScript, Python, or HTML.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#language}
-   */
-  lang: {
-    type: Object as PropType<LanguageSupport>,
-    default: undefined
-  },
-  /**
-   * CodeMirror Linter
-   *
-   * This is a CodeMirror Facet that allows you to define a linter for the editor.
-   * It can be used to check the code for errors and warnings, and to provide feedback to the user.
-   * It is useful for displaying code in a specific language, such as JavaScript, Python, or HTML.
-   * This is useful for providing feedback to the user about the code they are writing.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#lint.linter}
-   */
-  linter: {
-    type: Function as PropType<LintSource>,
-    default: undefined
-  },
-  /**
-   * Linter Config
-   *
-   * This is a CodeMirror Facet that allows you to define the configuration for the linter.
-   * It can be used to specify options for the linter, such as the severity of errors and warnings, and to customize the behavior of the linter.
-   * This is useful for providing feedback to the user about the code they are writing.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#lint.linter^config}
-   */
-  linterConfig: {
-    type: Object,
-    default: () => {
-      return {};
-    }
-  },
-  /**
-   * Forces any linters configured to run when the editor is idle to run right away.
-   *
-   * This is useful for running linters on the initial load of the editor, or when the user has made changes to the code and wants to see the results immediately.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#lint.forceLinting}
-   */
-  forceLinting: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Show Linter Gutter
-   *
-   * An area to 🔴 the lines with errors will be displayed.
-   * This feature is not enabled if `linter` is not specified.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#lint.lintGutter}
-   */
-  gutter: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Gutter Config
-   *
-   * This is a CodeMirror Facet that allows you to define the configuration for the gutter.
-   * It can be used to specify options for the gutter, such as the size of the gutter, the position of the gutter, and to customize the behavior of the gutter.
-   * This is useful for providing feedback to the user about the code they are writing.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#lint.lintGutter^config}
-   */
-  gutterConfig: {
-    type: Object,
-    default: undefined
-  },
-  /**
-   * Using tag
-   */
-  tag: {
-    type: String,
-    default: 'div'
-  },
-  /**
-   * Allows an external update to scroll the form.
-   *
-   * This is useful for scrolling the editor to a specific position when the user has made changes to the code and wants to see the results immediately.
-   * If this is set to true, the editor will scroll to the position specified in the transaction.
-   * If this is set to false, the editor will not scroll to the position specified in the transaction.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView}
-   */
-  scrollIntoView: {
-    type: Boolean,
-    default: true
-  },
-  /**
-   * Preserve the current scroll position on external updates.
-   *
-   * This keeps the editor's own scroll container from jumping when
-   * `modelValue` is updated from outside the component.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#view.EditorView.scrollSnapshot}
-   */
-  preserveScrollPosition: {
-    type: Boolean,
-    default: false
-  },
-  /**
-   * Key map
-   * This is a CodeMirror Facet that allows you to define custom key bindings.
-   * It can be used to override default key bindings or add new ones.
-   *
-   * @see {@link https://codemirror.net/docs/ref/#view.keymap}
-   */
-  keymap: {
-    type: Array as PropType<KeyBinding[]>,
-    default: () => []
-  }
-} as const;
-
-/** Resolved prop types for {@link codeMirrorProps}. */
-export type CodeMirrorProps = ExtractPropTypes<typeof codeMirrorProps>;
-
-/** `CodeMirror` component emits definition. */
-export const codeMirrorEmits = {
-  /** Model Update */
-  'update:modelValue': (_value: string | Text = '') => true,
-  /** CodeMirror ViewUpdate */
-  update: (_value: ViewUpdate) => true,
-  /** CodeMirror onReady */
-  ready: (_value: { view: EditorView; state: EditorState; container: HTMLElement }) => true,
-  /** CodeMirror onFocus */
-  focus: (_value: boolean) => true,
-  /** State Changed */
-  change: (_value: EditorState) => true,
-  /** CodeMirror onDestroy */
-  destroy: () => true
-};
-
-/** Typed `emit` function matching {@link codeMirrorEmits}. */
-export type CodeMirrorEmit = {
-  (event: 'update:modelValue', value: string | Text): void;
-  (event: 'update', value: ViewUpdate): void;
-  (
-    event: 'ready',
-    value: {
-      view: EditorView;
-      state: EditorState;
-      container: HTMLElement;
-    }
-  ): void;
-  (event: 'focus', value: boolean): void;
-  (event: 'change', value: EditorState): void;
-  (event: 'destroy'): void;
-};
+import { useCodeMirror5Compat } from '@/composables/useCodeMirror5Compat';
 
 /**
  * Sets up a CodeMirror 6 editor instance bound to `props` and reports
@@ -476,6 +139,11 @@ export function useCodeMirror(props: CodeMirrorProps, emit: CodeMirrorEmit) {
     // @see https://codemirror.net/examples/config/
     const language = new Compartment();
     const tabSize = new Compartment();
+
+    // Fall back to the deprecated `lang` prop.
+    // rslint-disable-next-line @typescript-eslint/no-deprecated -- Kept for backward compatibility.
+    const languageSupport = props.language ?? props.lang;
+
     if (props.basic && props.minimal) {
       throw new Error('[Vue CodeMirror] Both basic and minimal cannot be specified.');
     }
@@ -538,8 +206,8 @@ export function useCodeMirror(props: CodeMirrorProps, emit: CodeMirrorEmit) {
       EditorView.editable.of(!props.disabled),
       // Set Line break char
       props.lineSeparator ? EditorState.lineSeparator.of(props.lineSeparator) : undefined,
-      // Lang
-      props.lang ? language.of(props.lang) : undefined,
+      // Language
+      languageSupport ? language.of(languageSupport) : undefined,
       // Append Linter settings
       props.linter ? linter(props.linter, props.linterConfig) : undefined,
       // Show 🔴 to error line when linter enabled.
@@ -633,7 +301,7 @@ export function useCodeMirror(props: CodeMirrorProps, emit: CodeMirrorEmit) {
           '[CodeMirror.vue] The <code-mirror> tag contains child elements that overwrite the `v-model` values.'
         );
       }
-      value = (editor.value.firstChild as HTMLElement).innerText.trim();
+      value = (editor.value.firstChild as HTMLElement).textContent.trim();
     }
 
     // Register Codemirror
@@ -709,144 +377,6 @@ export function useCodeMirror(props: CodeMirrorProps, emit: CodeMirrorEmit) {
     });
   };
 
-  /* ----- Bellow is experimental. ------ */
-
-  /**
-   * Get the text between the given points in the editor.
-   *
-   * @param from - start line number
-   * @param to - end line number
-   */
-  const getRange = (from?: number, to?: number): string | undefined =>
-    view.value?.state.sliceDoc(from, to);
-  /**
-   * Get the content of line.
-   *
-   * @param number - line number
-   */
-  const getLine = (number: number): string | undefined =>
-    view.value?.state.doc.line(number + 1).text;
-  /** Get the number of lines in the editor. */
-  const lineCount = (): number => view.value?.state.doc.lines ?? 0;
-  /** Retrieve one end of the primary selection. */
-  const getCursor = (): number => view.value?.state.selection.main.head ?? 0;
-  /** Retrieves a list of all current selections. */
-  const listSelections = (): readonly SelectionRange[] => {
-    return view.value?.state.selection.ranges ?? [];
-  };
-  /** Get the currently selected code. */
-  const getSelection = (): string => {
-    if (!view.value) {
-      return '';
-    }
-    return view.value.state.sliceDoc(
-      view.value.state.selection.main.from,
-      view.value.state.selection.main.to
-    );
-  };
-  /**
-   * The length of the given array should be the same as the number of active selections.
-   * Replaces the content of the selections with the strings in the array.
-   */
-  const getSelections = (): string[] => {
-    const s = view.value?.state;
-    if (!s) {
-      return [];
-    }
-
-    return s.selection.ranges.map((r: { from: number; to: number }) => s.sliceDoc(r.from, r.to));
-  };
-  /** Return true if any text is selected. */
-  const somethingSelected = (): boolean =>
-    view.value?.state.selection.ranges.some((r: { empty: boolean }) => !r.empty) ?? false;
-
-  /**
-   * Replace the part of the document between from and to with the given string.
-   *
-   * @param replacement - replacement text
-   * @param from - start string at position
-   * @param to -  insert the string at position
-   */
-  const replaceRange = (replacement: string | Text, from: number, to: number): void => {
-    if (view.value) {
-      view.value.dispatch({
-        changes: {
-          from,
-          to,
-          insert: replacement
-        }
-      });
-    }
-  };
-  /**
-   * Replace the selection(s) with the given string.
-   * By default, the new selection ends up after the inserted text.
-   *
-   * @param replacement - replacement text
-   */
-  const replaceSelection = (replacement: string | Text): void => {
-    if (view.value) {
-      view.value.dispatch(view.value.state.replaceSelection(replacement));
-    }
-  };
-  /**
-   * Set the cursor position.
-   *
-   * @param position - position.
-   */
-  const setCursor = (position: number): void => {
-    if (view.value) {
-      view.value.dispatch({
-        selection: {
-          anchor: position
-        }
-      });
-    }
-  };
-  /**
-   * Set a single selection range.
-   *
-   * @param anchor - anchor position
-   * @param head -
-   */
-  const setSelection = (anchor: number, head?: number): void => {
-    if (view.value) {
-      view.value.dispatch({
-        selection: {
-          anchor,
-          head
-        }
-      });
-    }
-  };
-  /**
-   * Sets a new set of selections. There must be at least one selection in the given array.
-   *
-   * @param ranges - Selection range
-   * @param primary -
-   */
-  const setSelections = (ranges: readonly SelectionRange[], primary?: number): void => {
-    if (view.value) {
-      view.value.dispatch({
-        selection: EditorSelection.create(ranges, primary)
-      });
-    }
-  };
-  /**
-   * Applies the given function to all existing selections, and calls extendSelections on the result.
-   *
-   * @param f - function
-   */
-  const extendSelectionsBy = (f: (range: SelectionRange) => number): void => {
-    if (view.value && selection.value) {
-      view.value.dispatch({
-        selection: EditorSelection.create(
-          selection.value.ranges.map((r: SelectionRange) => r.extend(f(r)))
-        )
-      });
-    }
-  };
-
   return {
     editor,
     view,
@@ -859,20 +389,7 @@ export function useCodeMirror(props: CodeMirrorProps, emit: CodeMirrorEmit) {
     dom: view.value?.contentDOM,
     lint,
     forceReconfigure,
-    // Bellow is CodeMirror5's function
-    getRange,
-    getLine,
-    lineCount,
-    getCursor,
-    listSelections,
-    getSelection,
-    getSelections,
-    somethingSelected,
-    replaceRange,
-    replaceSelection,
-    setCursor,
-    setSelection,
-    setSelections,
-    extendSelectionsBy
+    // CodeMirror 5 compatible functions
+    ...useCodeMirror5Compat(view)
   };
 }

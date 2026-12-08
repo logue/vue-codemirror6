@@ -6,18 +6,18 @@ description: 在 vue-codemirror6 中配置语法高亮、代码检查、检查�
 
 ## 语言
 
-安装语言包,并将其 `LanguageSupport` 对象传给 `lang`:
+安装语言包,并将其 `LanguageSupport` 对象传给 `language`:
 
 ```vue
 <script lang="ts" setup vapor>
   import { markdown } from '@codemirror/lang-markdown';
   import CodeMirror from 'vue-codemirror6';
 
-  const lang = markdown();
+  const language = markdown();
 </script>
 
 <template>
-  <code-mirror basic wrap :lang="lang" />
+  <code-mirror basic wrap :language="language" />
 </template>
 ```
 
@@ -96,7 +96,7 @@ description: 在 vue-codemirror6 中配置语法高亮、代码检查、检查�
 </script>
 
 <template>
-  <code-mirror v-model="value" basic gutter :lang="json()" :linter="jsonParseLinter()" />
+  <code-mirror v-model="value" basic gutter :language="json()" :linter="jsonParseLinter()" />
 </template>
 ```
 
@@ -182,7 +182,7 @@ const linter = esLint(new eslint.Linter(), {
 ```
 
 :::info
-`lang` 和 `linter` 也可以通过 `extensions` 传入。将它们作为独立的 props,是为了类型安全以及与旧版本保持兼容。
+`language` 和 `linter` 也可以通过 `extensions` 传入。将它们作为独立的 props,是为了类型安全以及与旧版本保持兼容。
 :::
 
 props 变化时,组件会自动重新配置编辑器。如果做了组件无法检测到的更改,请调用实例的 `forceReconfigure()`。

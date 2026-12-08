@@ -103,8 +103,8 @@ declare global {
 
   const editor = document.querySelector('code-mirror');
   editor.basic = true;
-  editor.lang = javascript();
-  editor.modelValue = 'console.log("Hello, CodeMirror!");';
+  editor.language = javascript();
+  editor.value = 'console.log("Hello, CodeMirror!");';
 </script>
 ```
 
@@ -125,7 +125,7 @@ declare global {
 ## 设置 props
 
 - **基本类型的 props**(`string`、`boolean`、`number`)可以通过属性(attribute)或 DOM 属性(property)设置。
-- **对象、数组和函数类型的 props**(`lang`、`linter`、`extensions`、`theme`、`keymap` 等)只能通过 DOM 属性设置。
+- **对象、数组和函数类型的 props**(`language`、`linter`、`extensions`、`theme`、`keymap` 等)只能通过 DOM 属性设置。
 
 在元素插入文档之前设置属性,即可在首次渲染时生效:
 
@@ -134,11 +134,22 @@ import { javascript } from '@codemirror/lang-javascript';
 
 const element = document.createElement('code-mirror');
 element.setAttribute('readonly', '');
-element.modelValue = 'const x = 1;';
-element.lang = javascript();
+element.value = 'const x = 1;';
+element.language = javascript();
 
 document.body.append(element);
 ```
+
+## 读写值
+
+与 `<textarea>` 一样,可以通过 `value` 属性读写文本。它始终返回当前内容,包括用户所做的编辑:
+
+```ts
+element.value = 'const y = 2;';
+console.log(element.value);
+```
+
+`value` 仅是自定义元素的 DOM 属性(property),没有对应的 `value` attribute。在 Vue 组件中请使用 `v-model`。
 
 ## 事件
 

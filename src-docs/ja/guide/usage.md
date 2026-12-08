@@ -38,7 +38,7 @@ description: vue-codemirror6 の基本的な使い方。v-model、スロット�
 </script>
 
 <template>
-  <code-mirror basic readonly :lang="json()" :linter="jsonParseLinter()">
+  <code-mirror basic readonly :language="json()" :linter="jsonParseLinter()">
     <pre>
 {
   "key": "value"

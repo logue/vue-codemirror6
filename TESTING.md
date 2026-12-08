@@ -22,16 +22,15 @@ pnpm test:coverage
 
 ## テストの構成
 
-### 1. コンポーネントテスト (`CodeMirror.spec.ts`)
+### 1. コンポーネントテスト
 
-基本的なコンポーネントの機能をテストします：
+テストは対象のソースと同じ階層の `__tests__/` に置きます：
 
-- **レンダリング**: コンポーネントが正しくレンダリングされるか
-- **Props**: 各プロパティが正しく動作するか
-- **イベント**: `ready`, `update`, `change`, `destroy`などのイベントが正しく発火するか
-- **V-Model**: 双方向バインディングが正しく動作するか
-- **スロット**: スロットコンテンツが正しく表示されるか
-- **公開メソッド**: `getRange()`, `setCursor()`などのメソッドが正しく動作するか
+- **`src/__tests__/CodeMirror.spec.ts`**: レンダリングとスロット
+- **`src/types/__tests__/CodeMirrorProps.spec.ts`**: 各プロパティ
+- **`src/types/__tests__/CodeMirrorEmits.spec.ts`**: `ready`, `update:modelValue`, `destroy` などのイベント
+- **`src/composables/__tests__/useCodeMirror.spec.ts`**: エディタの初期化、V-Model、公開プロパティ
+- **`src/composables/__tests__/useCodeMirror5Compat.spec.ts`**: `getRange()`, `setCursor()` などの CodeMirror 5 互換関数
 
 ### 2. SSR互換性テスト (`CodeMirror.ssr.spec.ts`)
 

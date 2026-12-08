@@ -103,8 +103,8 @@ declare global {
 
   const editor = document.querySelector('code-mirror');
   editor.basic = true;
-  editor.lang = javascript();
-  editor.modelValue = 'console.log("Hello, CodeMirror!");';
+  editor.language = javascript();
+  editor.value = 'console.log("Hello, CodeMirror!");';
 </script>
 ```
 
@@ -125,7 +125,7 @@ declare global {
 ## props の指定
 
 - **プリミティブな props**(`string`、`boolean`、`number`)は、属性と DOM プロパティのどちらでも指定できます。
-- **オブジェクト・配列・関数の props**(`lang`、`linter`、`extensions`、`theme`、`keymap` など)は、DOM プロパティでのみ指定できます。
+- **オブジェクト・配列・関数の props**(`language`、`linter`、`extensions`、`theme`、`keymap` など)は、DOM プロパティでのみ指定できます。
 
 最初の描画に反映させるには、要素を DOM に追加する前にプロパティを設定してください。
 
@@ -134,11 +134,22 @@ import { javascript } from '@codemirror/lang-javascript';
 
 const element = document.createElement('code-mirror');
 element.setAttribute('readonly', '');
-element.modelValue = 'const x = 1;';
-element.lang = javascript();
+element.value = 'const x = 1;';
+element.language = javascript();
 
 document.body.append(element);
 ```
+
+## 値の読み書き
+
+`<textarea>` と同じように、`value` プロパティでテキストを読み書きできます。ユーザーが編集した内容も含め、常に現在の内容を返します。
+
+```ts
+element.value = 'const y = 2;';
+console.log(element.value);
+```
+
+`value` はカスタム要素専用の DOM プロパティで、`value` 属性はありません。Vue コンポーネントでは `v-model` を使ってください。
 
 ## イベント
 

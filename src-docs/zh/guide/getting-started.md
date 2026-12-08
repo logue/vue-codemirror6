@@ -47,7 +47,7 @@ pnpm add @codemirror/lang-javascript
 
 ## 添加语言
 
-向 `lang` 传入 `LanguageSupport` 对象即可启用语法高亮:
+向 `language` 传入 `LanguageSupport` 对象即可启用语法高亮:
 
 ```vue
 <script lang="ts" setup vapor>
@@ -56,11 +56,11 @@ pnpm add @codemirror/lang-javascript
   import CodeMirror from 'vue-codemirror6';
 
   const value = ref('console.log("Hello, World!");');
-  const lang = javascript();
+  const language = javascript();
 </script>
 
 <template>
-  <code-mirror v-model="value" basic :lang="lang" />
+  <code-mirror v-model="value" basic :language="language" />
 </template>
 ```
 
@@ -125,7 +125,7 @@ vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vu
 </script>
 
 <div id="app">
-  <code-mirror v-model="value" basic :lang="lang"></code-mirror>
+  <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
 
 <script type="module">
@@ -137,8 +137,8 @@ vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vu
     components: { CodeMirror },
     setup() {
       const value = ref('console.log("Hello, CodeMirror!");');
-      const lang = javascript();
-      return { value, lang };
+      const language = javascript();
+      return { value, language };
     }
   }).mount('#app');
 </script>

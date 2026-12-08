@@ -1,5 +1,5 @@
 import '@/helpers/vue-flags';
-import CodeMirrorElement, { register, Meta } from '@/wc';
+import CodeMirrorElement, { register } from '@/wc';
 
 /** Tag name registered automatically on import. */
 const DEFAULT_TAG_NAME = 'code-mirror';
@@ -15,4 +15,4 @@ declare global {
   }
 }
 
-export { CodeMirrorElement as default, Meta };
+export { Meta, default } from '@/wc';

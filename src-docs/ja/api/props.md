@@ -39,7 +39,8 @@ description: vue-codemirror6 コンポーネントの props の一覧です。�
 
 | Prop            | 型                | デフォルト  | 説明                                                                                                      |
 | --------------- | ----------------- | ----------- | --------------------------------------------------------------------------------------------------------- |
-| `lang`          | `LanguageSupport` | `undefined` | シンタックスハイライトの言語。[言語一覧](https://codemirror.net/#languages) を参照。                      |
+| `language`      | `LanguageSupport` | `undefined` | シンタックスハイライトの言語。[言語一覧](https://codemirror.net/#languages) を参照。                      |
+| `lang`          | `LanguageSupport` | `undefined` | **非推奨。** HTML の `lang` 属性と衝突するため、代わりに `language` を使用してください。                  |
 | `linter`        | `LintSource`      | `undefined` | リンターのソース(`jsonParseLinter()`、`esLint(...)` など)                                                 |
 | `linter-config` | `object`          | `{}`        | [リンターの設定](https://codemirror.net/docs/ref/#lint.linter^config)                                     |
 | `force-linting` | `boolean`         | `false`     | すぐにリンターを実行します。[`forceLinting`](https://codemirror.net/docs/ref/#lint.forceLinting) を参照。 |

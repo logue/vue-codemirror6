@@ -56,7 +56,7 @@ const onInput = (event: Event): void => {
         ref="cm"
         v-model="value"
         :dark="dark"
-        :lang="javascript()"
+        :language="javascript()"
         :linter="linter"
         basic
         gutter

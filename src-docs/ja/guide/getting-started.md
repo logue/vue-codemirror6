@@ -47,7 +47,7 @@ pnpm add @codemirror/lang-javascript
 
 ## 言語を追加する
 
-`lang` に `LanguageSupport` オブジェクトを渡すとシンタックスハイライトが有効になります。
+`language` に `LanguageSupport` オブジェクトを渡すとシンタックスハイライトが有効になります。
 
 ```vue
 <script lang="ts" setup vapor>
@@ -56,11 +56,11 @@ pnpm add @codemirror/lang-javascript
   import CodeMirror from 'vue-codemirror6';
 
   const value = ref('console.log("Hello, World!");');
-  const lang = javascript();
+  const language = javascript();
 </script>
 
 <template>
-  <code-mirror v-model="value" basic :lang="lang" />
+  <code-mirror v-model="value" basic :language="language" />
 </template>
 ```
 
@@ -125,7 +125,7 @@ vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 
 </script>
 
 <div id="app">
-  <code-mirror v-model="value" basic :lang="lang"></code-mirror>
+  <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
 
 <script type="module">
@@ -137,8 +137,8 @@ vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 
     components: { CodeMirror },
     setup() {
       const value = ref('console.log("Hello, CodeMirror!");');
-      const lang = javascript();
-      return { value, lang };
+      const language = javascript();
+      return { value, language };
     }
   }).mount('#app');
 </script>

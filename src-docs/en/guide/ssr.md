@@ -17,11 +17,11 @@ Use the component directly:
   import CodeMirror from 'vue-codemirror6';
 
   const value = ref('console.log("Hello, World!");');
-  const lang = javascript();
+  const language = javascript();
 </script>
 
 <template>
-  <code-mirror v-model="value" basic :lang="lang" />
+  <code-mirror v-model="value" basic :language="language" />
 </template>
 ```
 
@@ -32,7 +32,7 @@ Wrap the component with `<ClientOnly>` so that it is rendered only in the browse
 ```vue
 <template>
   <client-only>
-    <code-mirror v-model="value" basic :lang="lang" />
+    <code-mirror v-model="value" basic :language="language" />
   </client-only>
 </template>
 ```

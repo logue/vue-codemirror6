@@ -1,12 +1,26 @@
 import '@/helpers/vue-flags';
-import { defineCustomElement, h } from 'vue';
+import { defineCustomElement, h, nextTick, type ShallowRef, useHost } from 'vue';
 
-import { codeMirrorEmits, codeMirrorProps, useCodeMirror } from '@/composables/useCodeMirror';
+import type { Text } from '@codemirror/state';
+import type { EditorView } from '@codemirror/view';
+
+import { useCodeMirror } from '@/composables/useCodeMirror';
+import { codeMirrorEmits } from '@/types/CodeMirrorEmits';
+import { codeMirrorProps } from '@/types/CodeMirrorProps';
+
 export { Meta } from '@/types/Meta';
+
+/**
+ * Current editor view of each element.
+ *
+ * Vue keeps the exposed getters of the first mount when an element is re-attached, so `element.view`
+ * may point to a destroyed view. This always refers to the latest one.
+ */
+const views: WeakMap<HTMLElement, Readonly<ShallowRef<EditorView | undefined>>> = new WeakMap();
 
 // Wrap the same component definition for use as a Web Component.
 // @see {@link https://vuejs.org/guide/extras/web-components.html#defineCustomElement}
-const CodeMirrorElement = defineCustomElement({
+const BaseElement = defineCustomElement({
   /** Component Name */
   name: 'CodeMirror',
   /** Props Definition */
@@ -21,6 +35,10 @@ const CodeMirrorElement = defineCustomElement({
    */
   setup(props, context) {
     const exposed = useCodeMirror(props, context.emit);
+    const host = useHost();
+    if (host) {
+      views.set(host, exposed.view);
+    }
 
     /** Export properties and functions */
     context.expose(exposed);
@@ -52,6 +70,57 @@ const CodeMirrorElement = defineCustomElement({
     );
   }
 });
+
+/** CodeMirror custom element. */
+class CodeMirrorElement extends BaseElement {
+  /**
+   * Current document text, like `value` of `<textarea>`.
+   *
+   * Unlike `modelValue`, this also reflects edits made by the user.
+   */
+  get value(): string {
+    const view = views.get(this)?.value;
+    // `modelValue` is undefined until it is set on the element.
+    const modelValue = this.modelValue as string | Text | undefined;
+    return view ? view.state.sliceDoc() : (modelValue?.toString() ?? '');
+  }
+
+  set value(value: string | null | undefined) {
+    const text = value ?? '';
+    // Used as the initial document when the editor is not mounted yet.
+    (this as { modelValue: unknown }).modelValue = text;
+
+    // `modelValue` does not follow user edits, so assigning the same value again is ignored by Vue.
+    const view = views.get(this)?.value;
+    if (view && !view.state.toText(text).eq(view.state.doc)) {
+      view.dispatch({ changes: { from: 0, to: view.state.doc.length, insert: text } });
+    }
+  }
+
+  override connectedCallback(): void {
+    // A `value` assigned before the element was defined shadows the accessor; re-apply it.
+    if (Object.hasOwn(this, 'value')) {
+      const { value } = this;
+      Reflect.deleteProperty(this, 'value');
+      this.value = value;
+    }
+    super.connectedCallback();
+  }
+
+  override disconnectedCallback(): void {
+    super.disconnectedCallback();
+    // Runs after Vue has unmounted the editor, which it also defers with `nextTick`.
+    void nextTick(() => {
+      const view = views.get(this)?.value;
+      if (this.isConnected || !view) {
+        return;
+      }
+      // Keep the text so that it stays readable and is restored when re-attached.
+      views.delete(this);
+      this.value = view.state.sliceDoc();
+    });
+  }
+}
 
 /**
  * Register the element as a custom element under the given tag name.

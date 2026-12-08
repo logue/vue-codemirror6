@@ -85,7 +85,7 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
 
 ```html
 <div id="app">
-  <code-mirror v-model="value" basic :lang="lang"></code-mirror>
+  <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
 
 <script type="module">
@@ -97,8 +97,8 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
     components: { CodeMirror },
     setup() {
       const value = ref('console.log("Hello, CodeMirror!");');
-      const lang = javascript();
-      return { value, lang };
+      const language = javascript();
+      return { value, language };
     }
   }).mount('#app');
 </script>
@@ -117,8 +117,8 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
 
   const editor = document.querySelector('code-mirror');
   editor.basic = true;
-  editor.lang = javascript();
-  editor.modelValue = 'console.log("Hello, CodeMirror!");';
+  editor.language = javascript();
+  editor.value = 'console.log("Hello, CodeMirror!");';
 </script>
 ```
 

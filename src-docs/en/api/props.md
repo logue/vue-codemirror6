@@ -39,7 +39,8 @@ Props are written in kebab-case in templates (`tab-size`) and camelCase in JavaS
 
 | Prop            | Type              | Default     | Description                                                                                           |
 | --------------- | ----------------- | ----------- | ----------------------------------------------------------------------------------------------------- |
-| `lang`          | `LanguageSupport` | `undefined` | Language for syntax highlighting. See [languages](https://codemirror.net/#languages).                 |
+| `language`      | `LanguageSupport` | `undefined` | Language for syntax highlighting. See [languages](https://codemirror.net/#languages).                 |
+| `lang`          | `LanguageSupport` | `undefined` | **Deprecated.** Conflicts with the HTML `lang` attribute. Use `language` instead.                     |
 | `linter`        | `LintSource`      | `undefined` | Lint source, e.g. `jsonParseLinter()` or `esLint(...)`.                                               |
 | `linter-config` | `object`          | `{}`        | [Linter config](https://codemirror.net/docs/ref/#lint.linter^config).                                 |
 | `force-linting` | `boolean`         | `false`     | Runs the linter right away. See [`forceLinting`](https://codemirror.net/docs/ref/#lint.forceLinting). |

@@ -6,18 +6,18 @@ description: vue-codemirror6 でのシンタックスハイライト、リンタ
 
 ## 言語
 
-言語パッケージをインストールし、その `LanguageSupport` オブジェクトを `lang` に渡します。
+言語パッケージをインストールし、その `LanguageSupport` オブジェクトを `language` に渡します。
 
 ```vue
 <script lang="ts" setup vapor>
   import { markdown } from '@codemirror/lang-markdown';
   import CodeMirror from 'vue-codemirror6';
 
-  const lang = markdown();
+  const language = markdown();
 </script>
 
 <template>
-  <code-mirror basic wrap :lang="lang" />
+  <code-mirror basic wrap :language="language" />
 </template>
 ```
 
@@ -96,7 +96,7 @@ description: vue-codemirror6 でのシンタックスハイライト、リンタ
 </script>
 
 <template>
-  <code-mirror v-model="value" basic gutter :lang="json()" :linter="jsonParseLinter()" />
+  <code-mirror v-model="value" basic gutter :language="json()" :linter="jsonParseLinter()" />
 </template>
 ```
 
@@ -182,7 +182,7 @@ CodeMirror の [`Extension`](https://codemirror.net/docs/ref/#state.Extension) �
 ```
 
 :::info
-`lang` と `linter` も `extensions` で指定できます。これらが独立した props になっているのは、型付けと以前のバージョンとの互換性のためです。
+`language` と `linter` も `extensions` で指定できます。これらが独立した props になっているのは、型付けと以前のバージョンとの互換性のためです。
 :::
 
 props が変わるとコンポーネントはエディタを自動的に再設定します。コンポーネントが検知できない変更をした場合は、インスタンスの `forceReconfigure()` を呼び出してください。

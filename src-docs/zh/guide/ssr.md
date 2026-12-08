@@ -17,11 +17,11 @@ description: 在 Nuxt 等服务端渲染框架中使用 vue-codemirror6。
   import CodeMirror from 'vue-codemirror6';
 
   const value = ref('console.log("Hello, World!");');
-  const lang = javascript();
+  const language = javascript();
 </script>
 
 <template>
-  <code-mirror v-model="value" basic :lang="lang" />
+  <code-mirror v-model="value" basic :language="language" />
 </template>
 ```
 
@@ -32,7 +32,7 @@ description: 在 Nuxt 等服务端渲染框架中使用 vue-codemirror6。
 ```vue
 <template>
   <client-only>
-    <code-mirror v-model="value" basic :lang="lang" />
+    <code-mirror v-model="value" basic :language="language" />
   </client-only>
 </template>
 ```

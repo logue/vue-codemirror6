@@ -17,11 +17,11 @@ description: Nuxt などのサーバーサイドレンダリング環境で vue-
   import CodeMirror from 'vue-codemirror6';
 
   const value = ref('console.log("Hello, World!");');
-  const lang = javascript();
+  const language = javascript();
 </script>
 
 <template>
-  <code-mirror v-model="value" basic :lang="lang" />
+  <code-mirror v-model="value" basic :language="language" />
 </template>
 ```
 
@@ -32,7 +32,7 @@ description: Nuxt などのサーバーサイドレンダリング環境で vue-
 ```vue
 <template>
   <client-only>
-    <code-mirror v-model="value" basic :lang="lang" />
+    <code-mirror v-model="value" basic :language="language" />
   </client-only>
 </template>
 ```

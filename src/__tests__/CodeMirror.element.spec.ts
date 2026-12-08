@@ -117,6 +117,92 @@ describe('CodeMirror Web Component', () => {
     });
   });
 
+  describe('value property', () => {
+    it('should be readable and writable before connecting', async () => {
+      const element = createElement();
+      expect(element.value).toBe('');
+      element.value = 'initial';
+      expect(element.value).toBe('initial');
+
+      document.body.append(element);
+      await Promise.resolve();
+      expect((element as unknown as CodeMirrorExposed).view?.state.doc.toString()).toBe('initial');
+    });
+
+    it('should return edited text and allow resetting to the same value', async () => {
+      const element = createElement();
+      element.value = 'initial';
+      document.body.append(element);
+      await Promise.resolve();
+
+      (element as unknown as CodeMirrorExposed).replaceRange('edited', 0, 7);
+      expect(element.value).toBe('edited');
+
+      element.value = 'initial';
+      expect(element.value).toBe('initial');
+      element.value = '';
+      expect(element.value).toBe('');
+    });
+
+    it('should emit a single update per assignment, including CRLF text', async () => {
+      const element = createElement();
+      document.body.append(element);
+      await Promise.resolve();
+
+      let count = 0;
+      element.addEventListener('update:model-value', () => {
+        count++;
+      });
+      element.value = 'a\r\nb';
+      await Promise.resolve();
+      expect(element.value).toBe('a\nb');
+      expect(count).toBe(1);
+    });
+
+    it('should round-trip text with a custom line separator', async () => {
+      const element = createElement();
+      element.lineSeparator = '\r\n';
+      element.value = 'a\r\nb';
+      document.body.append(element);
+      await Promise.resolve();
+      expect(element.value).toBe('a\r\nb');
+    });
+
+    it('should keep working after the element is detached and re-attached', async () => {
+      const element = createElement();
+      element.value = 'first';
+      document.body.append(element);
+      await Promise.resolve();
+      (element as unknown as CodeMirrorExposed).replaceRange('edited', 0, 5);
+      element.remove();
+      await new Promise(resolve => setTimeout(resolve, 0));
+      expect(element.value).toBe('edited');
+
+      element.value = 'detached';
+      expect(element.value).toBe('detached');
+      document.body.append(element);
+      await Promise.resolve();
+      expect(element.value).toBe('detached');
+      element.value = 'second';
+      expect(element.shadowRoot?.querySelector('.cm-content')?.textContent).toBe('second');
+    });
+
+    it('should apply a value assigned before the element is upgraded', async () => {
+      // Simulate the own property left by an assignment before `customElements.define()`.
+      const upgraded = createElement();
+      Object.defineProperty(upgraded, 'value', {
+        value: 'early',
+        configurable: true,
+        writable: true,
+        enumerable: true
+      });
+      document.body.append(upgraded);
+      await Promise.resolve();
+      expect(Object.hasOwn(upgraded, 'value')).toBe(false);
+      expect(upgraded.value).toBe('early');
+    });
+  });
+
   describe('Exposed instance API', () => {
     it('should forward the composable return value onto the element instance', async () => {
       const element = createElement();

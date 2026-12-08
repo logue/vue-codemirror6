@@ -33,7 +33,7 @@ describe.skipIf(!existsSync(wcPath))('Built Web Component (dist/wc) standalone',
   };
 
   beforeAll(() => {
-    window.addEventListener('error', onError);
+    globalThis.addEventListener('error', onError);
   });
 
   afterEach(() => {
