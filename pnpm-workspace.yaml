@@ -31,7 +31,8 @@ allowBuilds:
   vue-demi: false
 
 overrides:
-  minimatch: '>=11.0.4'
+  minimatch: '>=11.0.11'
+  glob: '>=15.0.2'
 
 # If you use rust, comment out bellow:
 # cargo:
