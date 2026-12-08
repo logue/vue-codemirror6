@@ -24,7 +24,7 @@ description: vue-codemirror6 的日常用法:v-model、插槽内容、只读与�
 
 从外部修改 `modelValue` 时,编辑器的内容会被替换。以下两个 props 控制此时视图的行为:
 
-- `scroll-into-view`(默认 `true`):滚动到更新后的选区位置。
+- `scroll-on-update`(默认 `true`):滚动到更新后的选区位置。
 - `preserve-scroll-position`(默认 `false`):保持当前滚动位置。适用于持续追加文本的场景(日志、流式输出等)。
 
 ## 通过插槽设置初始文本

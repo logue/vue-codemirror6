@@ -59,7 +59,8 @@ description: vue-codemirror6 コンポーネントの props の一覧です。�
 
 | Prop                       | 型        | デフォルト | 説明                                                                                                                                                                    |
 | -------------------------- | --------- | ---------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scroll-into-view`         | `boolean` | `true`     | `modelValue` が外部から更新されたときに選択位置までスクロールします。[`scrollIntoView`](https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView) を参照。 |
+| `scroll-on-update`         | `boolean` | `true`     | `modelValue` が外部から更新されたときに選択位置までスクロールします。[`scrollIntoView`](https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView) を参照。 |
+| `scroll-into-view`         | `boolean` | `true`     | **非推奨。** ネイティブの `Element.scrollIntoView()` メソッドと衝突するため、代わりに `scroll-on-update` を使用してください。                                           |
 | `preserve-scroll-position` | `boolean` | `false`    | `modelValue` が外部から更新されたときにスクロール位置を保ちます。[`scrollSnapshot`](https://codemirror.net/docs/ref/#view.EditorView.scrollSnapshot) を参照。           |
 
 ## 拡張機能

@@ -59,7 +59,8 @@ Props are written in kebab-case in templates (`tab-size`) and camelCase in JavaS
 
 | Prop                       | Type      | Default | Description                                                                                                                                                      |
 | -------------------------- | --------- | ------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `scroll-into-view`         | `boolean` | `true`  | Scrolls to the selection when `modelValue` is updated externally. See [`scrollIntoView`](https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView). |
+| `scroll-on-update`         | `boolean` | `true`  | Scrolls to the selection when `modelValue` is updated externally. See [`scrollIntoView`](https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView). |
+| `scroll-into-view`         | `boolean` | `true`  | **Deprecated.** Conflicts with the native `Element.scrollIntoView()` method. Use `scroll-on-update` instead.                                                     |
 | `preserve-scroll-position` | `boolean` | `false` | Keeps the scroll position when `modelValue` is updated externally. See [`scrollSnapshot`](https://codemirror.net/docs/ref/#view.EditorView.scrollSnapshot).      |
 
 ## Extensions

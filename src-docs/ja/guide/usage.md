@@ -24,7 +24,7 @@ description: vue-codemirror6 の基本的な使い方。v-model、スロット�
 
 `modelValue` を外部から変更すると、エディタの内容が置き換わります。そのときの表示は次の 2 つの props で制御できます。
 
-- `scroll-into-view`(デフォルト `true`):更新後の選択位置までスクロールします。
+- `scroll-on-update`(デフォルト `true`):更新後の選択位置までスクロールします。
 - `preserve-scroll-position`(デフォルト `false`):現在のスクロール位置を保ちます。ログやストリーミング出力のように、テキストを追記し続ける場合に便利です。
 
 ## スロットで初期テキストを指定する

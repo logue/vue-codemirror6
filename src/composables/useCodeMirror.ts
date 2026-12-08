@@ -274,7 +274,8 @@ export function useCodeMirror(props: CodeMirrorProps, emit: CodeMirrorEmit) {
               head: 0
             }
           : view.value.state.selection,
-        scrollIntoView: props.scrollIntoView,
+        // rslint-disable-next-line @typescript-eslint/no-deprecated -- Kept for backward compatibility.
+        scrollIntoView: props.scrollOnUpdate && props.scrollIntoView,
         effects: scrollSnapshot ? [scrollSnapshot] : undefined
       });
     },

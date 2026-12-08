@@ -24,7 +24,7 @@ The document is bound through `modelValue` (not `value`), so `v-model` works as 
 
 When `modelValue` is changed from outside, the editor content is replaced. Two props control how the view behaves at that moment:
 
-- `scroll-into-view` (default `true`) scrolls the editor to the updated selection.
+- `scroll-on-update` (default `true`) scrolls the editor to the updated selection.
 - `preserve-scroll-position` (default `false`) keeps the current scroll position, which is useful when text is appended continuously (logs, streaming output, and so on).
 
 ## Initial text from a slot

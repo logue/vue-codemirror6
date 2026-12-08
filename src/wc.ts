@@ -1,12 +1,12 @@
 import '@/helpers/vue-flags';
-import { defineCustomElement, h, nextTick, type ShallowRef, useHost } from 'vue';
+import { defineCustomElement, h, nextTick, type ShallowRef, useHost, type VueElement } from 'vue';
 
 import type { Text } from '@codemirror/state';
 import type { EditorView } from '@codemirror/view';
 
 import { useCodeMirror } from '@/composables/useCodeMirror';
 import { codeMirrorEmits } from '@/types/CodeMirrorEmits';
-import { codeMirrorProps } from '@/types/CodeMirrorProps';
+import { type CodeMirrorProps, codeMirrorProps } from '@/types/CodeMirrorProps';
 
 export { Meta } from '@/types/Meta';
 
@@ -71,8 +71,16 @@ const BaseElement = defineCustomElement({
   }
 });
 
+/** Props as DOM properties. Vue types them as read-only, but they are writable on a custom element. */
+type WritableProps = { -readonly [K in keyof CodeMirrorProps]: CodeMirrorProps[K] };
+
+/** {@link BaseElement} with writable props. Only the type differs. */
+const WritableBaseElement = BaseElement as unknown as new (
+  initialProps?: Partial<CodeMirrorProps>
+) => VueElement & WritableProps;
+
 /** CodeMirror custom element. */
-class CodeMirrorElement extends BaseElement {
+class CodeMirrorElement extends WritableBaseElement {
   /**
    * Current document text, like `value` of `<textarea>`.
    *
@@ -88,7 +96,7 @@ class CodeMirrorElement extends BaseElement {
   set value(value: string | null | undefined) {
     const text = value ?? '';
     // Used as the initial document when the editor is not mounted yet.
-    (this as { modelValue: unknown }).modelValue = text;
+    this.modelValue = text;
 
     // `modelValue` does not follow user edits, so assigning the same value again is ignored by Vue.
     const view = views.get(this)?.value;

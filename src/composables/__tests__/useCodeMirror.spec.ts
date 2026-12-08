@@ -203,6 +203,33 @@ describe('useCodeMirror', () => {
 
       expect(scrollSnapshotSpy).not.toHaveBeenCalled();
     });
+
+    it.each([
+      ['by default', {}, true],
+      ['when scrollOnUpdate is false', { scrollOnUpdate: false }, false],
+      ['when deprecated scrollIntoView is false', { scrollIntoView: false }, false]
+    ])('should set scrolling on external updates %s', async (_label, scrollProps, expected) => {
+      const scrolled: boolean[] = [];
+      const wrapper = mount(CodeMirror, {
+        props: {
+          modelValue: 'initial',
+          extensions: [
+            EditorView.updateListener.of(update => {
+              if (update.docChanged) {
+                scrolled.push(update.transactions.some(tr => tr.scrollIntoView));
+              }
+            })
+          ],
+          ...scrollProps
+        }
+      });
+      await nextTick();
+
+      await wrapper.setProps({ modelValue: 'updated' });
+
+      expect(scrolled).toEqual([expected]);
+      wrapper.unmount();
+    });
   });
 
   describe('Edge Cases', () => {

@@ -59,7 +59,8 @@ description: vue-codemirror6 组件支持的全部 props,包括类型、默认�
 
 | Prop                       | 类型      | 默认值  | 说明                                                                                                                                 |
 | -------------------------- | --------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------ |
-| `scroll-into-view`         | `boolean` | `true`  | 外部更新 `modelValue` 时滚动到选区。参见 [`scrollIntoView`](https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView)。 |
+| `scroll-on-update`         | `boolean` | `true`  | 外部更新 `modelValue` 时滚动到选区。参见 [`scrollIntoView`](https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView)。 |
+| `scroll-into-view`         | `boolean` | `true`  | **已弃用。** 与原生的 `Element.scrollIntoView()` 方法冲突,请改用 `scroll-on-update`。                                                |
 | `preserve-scroll-position` | `boolean` | `false` | 外部更新 `modelValue` 时保持滚动位置。参见 [`scrollSnapshot`](https://codemirror.net/docs/ref/#view.EditorView.scrollSnapshot)。     |
 
 ## 扩展

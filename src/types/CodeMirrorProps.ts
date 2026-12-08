@@ -277,13 +277,21 @@ export const codeMirrorProps = {
     default: 'div'
   },
   /**
-   * Allows an external update to scroll the form.
+   * Scroll to the selection on external updates.
    *
-   * This is useful for scrolling the editor to a specific position when the user has made changes to the code and wants to see the results immediately.
-   * If this is set to true, the editor will scroll to the position specified in the transaction.
-   * If this is set to false, the editor will not scroll to the position specified in the transaction.
+   * When `modelValue` is updated from outside the component, the editor scrolls
+   * so that the selection is visible. Set this to false to disable it.
    *
    * @see {@link https://codemirror.net/docs/ref/#state.TransactionSpec.scrollIntoView}
+   */
+  scrollOnUpdate: {
+    type: Boolean,
+    default: true
+  },
+  /**
+   * Scroll to the selection on external updates (setting this to false also disables `scrollOnUpdate`)
+   *
+   * @deprecated Conflicts with the native `Element.scrollIntoView()` method. Use `scrollOnUpdate` instead.
    */
   scrollIntoView: {
     type: Boolean,

@@ -21,13 +21,8 @@ import CodeMirror, { register } from '@/wc';
 /** Tag name used only by this spec, to avoid clashing with other suites/registries. */
 const TAG = 'code-mirror-test-element';
 
-/**
- * `<code-mirror>` element instance. Vue types the reflected props as read-only,
- * but on a custom element they are writable DOM properties.
- */
-type CodeMirrorElement = {
-  -readonly [K in keyof InstanceType<typeof CodeMirror>]: InstanceType<typeof CodeMirror>[K];
-};
+/** `<code-mirror>` element instance. */
+type CodeMirrorElement = InstanceType<typeof CodeMirror>;
 
 /** Create an (unconnected) instance of the custom element under test. */
 const createElement = (): CodeMirrorElement => document.createElement(TAG) as CodeMirrorElement;
