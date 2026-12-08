@@ -165,3 +165,15 @@ description: vue-codemirror6 的日常用法:v-model、插槽内容、只读与�
 :::tip
 与 vue-i18n 结合使用时,请将 `phrases` 设为响应式(例如 `computed`),以便在切换语言时更新编辑器。完整的翻译表和 vue-i18n 示例请参阅 [国际化](./i18n)。
 :::
+
+## 使用 annealer 统一属性顺序
+
+本包附带规则文件 `annealer.yaml`,可配合 [annealer](https://logue.dev/annealer/zh/)(按语义对 HTML 和 Vue 属性排序的工具)统一 `<code-mirror>` 的属性顺序。安装 annealer 后,将该文件指定为配置文件(profile):
+
+```bash
+pnpm exec anyl --profile node_modules/vue-codemirror6/annealer.yaml --write "src/**/*.vue"
+```
+
+:::warning 实验性功能
+annealer 仍在开发中,规则内容和使用方法可能会发生变化。目前还无法将规则限定于特定标签,因此其他标签上的同名属性也会被重新排序。
+:::

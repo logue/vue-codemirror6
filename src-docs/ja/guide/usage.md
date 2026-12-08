@@ -165,3 +165,15 @@ description: vue-codemirror6 の基本的な使い方。v-model、スロット�
 :::tip
 vue-i18n と組み合わせる場合は、ロケールの切り替えに追従するよう `phrases` をリアクティブ(`computed` など)にしてください。翻訳表の全体と vue-i18n の例は [多言語化](./i18n) を参照してください。
 :::
+
+## annealer で属性の順序を揃える
+
+パッケージには、`<code-mirror>` の属性の順序を揃えるためのルールファイル `annealer.yaml` が含まれています。HTML や Vue の属性を意味順に並べ替えるツール [annealer](https://logue.dev/annealer/ja/) をインストールし、プロファイルとして指定してください。
+
+```bash
+pnpm exec anyl --profile node_modules/vue-codemirror6/annealer.yaml --write "src/**/*.vue"
+```
+
+:::warning 実験的な機能
+annealer は開発途上のため、ルールの内容や使い方は変わることがあります。また、ルールの対象を特定のタグに限定する機能がまだないため、ほかのタグにある同じ名前の属性も並べ替えられます。
+:::

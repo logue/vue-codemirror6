@@ -153,3 +153,15 @@ Use `phrases` to translate the text shown by CodeMirror (search panel, lint pane
 :::tip
 When combining with vue-i18n, make `phrases` reactive (for example a `computed`) so the editor updates when the locale changes. See [Internationalization](./i18n) for a full translation table and a vue-i18n example.
 :::
+
+## Ordering attributes with annealer
+
+The package includes `annealer.yaml`, a rule file that puts the attributes of `<code-mirror>` in a consistent order with [annealer](https://logue.dev/annealer/), a tool that sorts HTML and Vue attributes by meaning. With annealer installed, pass the file as a profile:
+
+```bash
+pnpm exec anyl --profile node_modules/vue-codemirror6/annealer.yaml --write "src/**/*.vue"
+```
+
+:::warning Experimental
+annealer is still under development, so the rules and how to use them may change. Rules cannot be limited to a tag yet: attributes with the same names on other tags are also reordered.
+:::

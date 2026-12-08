@@ -1,0 +1,56 @@
+# yaml-language-server: $schema=https://github.com/logue/annealer/raw/refs/heads/main/crates/annealer/schema/profile.schema.json
+#
+# annealer rules for the `<code-mirror>` tag.
+#
+# Builds on the built-in `vue` profile, so it can be used as is:
+#
+#   anyl --profile node_modules/vue-codemirror6/annealer.yaml --write "src/**/*.vue"
+#
+# annealer cannot limit groups to a tag yet, so standard HTML attributes
+# (`placeholder`, `readonly`, `disabled`, `wrap`, `lang`) are deliberately not
+# listed here. They keep the order of the built-in profile on every tag.
+schemaVersion: 1
+name: vue-codemirror6
+description: Attribute order for the <code-mirror> tag of vue-codemirror6.
+extends: vue
+
+groups:
+  # Document
+  - name: codemirror-value
+    match: [model-value]
+    after: class
+
+  # Base setup
+  - name: codemirror-setup
+    match: [tag, basic, minimal]
+    sort: listed
+    before: other
+
+  # Language and linter
+  - name: codemirror-language
+    match: [language, linter, linter-config, force-linting, gutter, gutter-config]
+    sort: listed
+    before: other
+
+  # Appearance and UI text
+  - name: codemirror-appearance
+    match: [dark, theme, phrases]
+    sort: listed
+    before: other
+
+  # Editing behavior
+  - name: codemirror-editing
+    match: [tab, tab-size, indent-unit, line-separator, allow-multiple-selections, keymap]
+    sort: listed
+    before: other
+
+  # Scrolling on external updates (`scroll-into-view` is deprecated)
+  - name: codemirror-scroll
+    match: [scroll-on-update, scroll-into-view, preserve-scroll-position]
+    sort: listed
+    before: other
+
+  # Additional extensions
+  - name: codemirror-extensions
+    match: [extensions]
+    before: other

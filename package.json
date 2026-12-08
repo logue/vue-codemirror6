@@ -78,10 +78,12 @@
       "import": "./dist/wc-auto.umd.js",
       "default": "./dist/wc-auto.umd.js"
     },
-    "./package.json": "./package.json"
+    "./package.json": "./package.json",
+    "./annealer.yaml": "./annealer.yaml"
   },
   "files": [
     "dist/**/*",
+    "annealer.yaml",
     "README.md",
     "LICENSE"
   ],
