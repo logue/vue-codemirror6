@@ -8,6 +8,7 @@ import { define } from 'rstack';
 import { readFileSync } from 'node:fs';
 import path from 'node:path';
 
+import { pluginFullerene } from '@c60/rspress';
 import { pluginVueDevTools } from '@vue-devtools-rstack/rsbuild';
 import prettierPlugin from 'eslint-config-prettier';
 
@@ -272,6 +273,7 @@ define.doc({
     // so explicit links to /ja/ or /zh/ pages are respected.
     localeRedirect: 'only-default-lang'
   },
+  plugins: [pluginFullerene()],
   themeConfig: {
     socialLinks: [
       {
@@ -284,7 +286,6 @@ define.doc({
   builderConfig: {
     plugins: [pluginSass()]
   },
-  globalStyles: path.join(__dirname, 'theme/styles.scss'),
   // Site information settings
   title: packageJson.name,
   description: packageJson.description,

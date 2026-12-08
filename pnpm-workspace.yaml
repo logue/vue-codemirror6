@@ -1,3 +1,6 @@
+lockfile:
+  format: v13
+
 # Do not enforce minimum release age for dependencies.
 # Version selection is delegated to package.json constraints.
 minimumReleaseAge: 0
@@ -15,7 +18,7 @@ allowBuilds:
   '@carbon/type': true
   '@carbon/utilities': true
   '@carbon/web-components': true
-  '@ibm/plex': true
+  '@ibm/plex': false
   '@ibm/plex-mono': true
   '@ibm/plex-sans': true
   '@ibm/plex-sans-arabic': false
@@ -25,18 +28,25 @@ allowBuilds:
   '@ibm/plex-sans-thai-looped': false
   '@ibm/plex-serif': false
   '@parcel/watcher': true
-  unrs-resolver: true
   vue-demi: false
 
 overrides:
-  minimatch: '>=11.0.7'
-  glob: '>=14.0.4'
+  minimatch: '>=11.0.4'
+
+# If you use rust, comment out bellow:
+# cargo:
+#  enabled: true
 
 # Agent skills
 skills:
   dirs:
-    - .agents/skills
+    - .agents
+    - .claude
 
 permissions:
+  '@rspress/core':
+    skills: [rspress-best-practices, rspress-description-generator, rspress-docs-generator]
+  rstack:
+    skills: true
   taze:
     skills: true
