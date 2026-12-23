@@ -24,7 +24,7 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+ssh://git@github.com/logue/vue-codemirror6.git"
+    "url": "git+https://github.com/logue/vue-codemirror6.git"
   },
   "funding": [
     {

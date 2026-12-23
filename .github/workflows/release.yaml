@@ -1,0 +1,87 @@
+# Publish vue-codemirror6 to npm with Trusted Publishing (OIDC).
+#
+# - No npm token is stored: npm verifies this workflow through GitHub's OIDC.
+# - The job runs only when started by hand from a version tag (vX.Y.Z),
+#   and waits for approval in the "npm" environment before publishing.
+# - "dry-run" is on by default: the first run of every release only packs.
+
+name: Publish to npm
+
+on:
+  workflow_dispatch:
+    inputs:
+      dry-run:
+        description: Pack only, do not publish
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: npm-publish
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-slim
+    environment:
+      name: npm
+      url: https://www.npmjs.com/package/vue-codemirror6
+    permissions:
+      contents: read
+      id-token: write # needed for Trusted Publishing and provenance
+    steps:
+      - name: Check tag and version 🏷️
+        if: github.ref_type != 'tag'
+        run: |
+          echo "::error::Start this workflow from a version tag (vX.Y.Z), not a branch."
+          exit 1
+
+      - name: Checkout ✔
+        uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: Install pnpm 📦
+        uses: pnpm/action-setup@v6
+        with:
+          run_install: false
+
+      - name: Install Node.js ⚡️
+        uses: actions/setup-node@v7
+        with:
+          cache: pnpm
+          cache-dependency-path: pnpm-lock.yaml
+          node-version: 26
+          registry-url: https://registry.npmjs.org
+
+      - name: Match tag with package.json 🔍
+        run: |
+          expected="v$(node -p "require('./package.json').version")"
+          if [ "${GITHUB_REF_NAME}" != "${expected}" ]; then
+            echo "::error::Tag ${GITHUB_REF_NAME} does not match package.json (${expected})."
+            exit 1
+          fi
+
+      # --ignore-scripts skips "prepare" (Git hooks), which a release build does not need.
+      - name: Install dependencies 🧩
+        run: pnpm install --frozen-lockfile --ignore-scripts
+
+      - name: Test 🧪
+        run: pnpm run test
+
+      - name: Build 🔧
+        run: pnpm run build
+
+      - name: Pack (dry run) 📦
+        if: inputs.dry-run
+        run: |
+          npm --version
+          npm publish --dry-run --access public --ignore-scripts
+
+      - name: Publish with provenance 🚀
+        if: ${{ !inputs.dry-run }}
+        run: |
+          npm --version
+          npm publish --provenance --access public --ignore-scripts
