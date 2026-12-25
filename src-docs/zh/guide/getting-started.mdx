@@ -2,21 +2,38 @@
 description: 安装 vue-codemirror6、渲染最简单的编辑器,以及全局注册组件。
 ---
 
+import { PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
+
 # 快速开始
 
 ## 安装
 
 将组件与 `codemirror` 一起安装:
 
-```sh
-pnpm add vue-codemirror6 codemirror
-```
+<PackageManagerTabs command="install vue-codemirror6 codemirror" />
 
 语言支持、代码检查和主题都是独立的包,请按需安装,例如:
 
-```sh
-pnpm add @codemirror/lang-javascript
-```
+<PackageManagerTabs command="install @codemirror/lang-javascript" />
+
+也可以让编程智能体完成配置:
+
+<Prompt
+  eyebrow="供 AI 智能体使用"
+  title="配置 vue-codemirror6"
+  description="将此提示词复制给编程智能体,即可由它完成安装和配置。"
+  prompt={[
+    '请在此项目中配置 vue-codemirror6(适用于 Vue 3 的 CodeMirror 6 组件)。',
+    '',
+    '1. 阅读 https://logue.dev/vue-codemirror6/llms.txt,并打开所需的页面。',
+    '2. 确认项目使用 Vue 3,并根据锁文件判断所用的包管理器。',
+    '3. 使用该包管理器安装 vue-codemirror6 和 codemirror。',
+    '4. 只安装所需语言的 @codemirror/lang-* 包。如果不清楚需要哪些语言,请询问我。',
+    "5. 创建一个编辑器组件:从 'vue-codemirror6' 导入 CodeMirror,使用 v-model 绑定文本,并设置 basic 和 :language 属性。",
+    '6. 确认只安装了一个版本的 @codemirror/state。',
+    '7. 运行项目的类型检查和构建,并修复由你的改动引起的错误。'
+  ].join('\n')}
+/>
 
 ## 最简示例
 
@@ -91,9 +108,12 @@ createApp(App).use(CodeMirror).mount('#app');
 | `vue-codemirror6/wc-auto`                                                      | 与 `vue-codemirror6/wc` 相同,但导入时会注册 `<code-mirror>`                                      |
 | `vue-codemirror6/umd`、`vue-codemirror6/wc/umd`、`vue-codemirror6/wc-auto/umd` | 用于 CommonJS / AMD 加载器的 UMD 构建                                                            |
 
-## 通过 CDN(jsDelivr)使用
+## 通过 CDN 使用 \{#通过-cdnjsdelivr使用}
 
-vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vue 3)。通过 [import map](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 从 jsDelivr 加载 ESM 文件,并在应用中注册组件:
+vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vue 3)。通过 [import map](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 从 jsDelivr 或 unpkg 加载 ESM 文件:
+
+<Tabs groupId="cdn">
+<Tab label="jsDelivr" value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -123,7 +143,47 @@ vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vu
     }
   }
 </script>
+```
 
+</Tab>
+<Tab label="unpkg" value="unpkg">
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "vue-codemirror6": "https://unpkg.com/vue-codemirror6@1/dist/index.es.js",
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js",
+      "codemirror": "https://unpkg.com/codemirror@6.0.2/dist/index.js",
+      "@codemirror/autocomplete": "https://unpkg.com/@codemirror/autocomplete@6/dist/index.js",
+      "@codemirror/commands": "https://unpkg.com/@codemirror/commands@6/dist/index.js",
+      "@codemirror/language": "https://unpkg.com/@codemirror/language@6/dist/index.js",
+      "@codemirror/lint": "https://unpkg.com/@codemirror/lint@6/dist/index.js",
+      "@codemirror/search": "https://unpkg.com/@codemirror/search@6/dist/index.js",
+      "@codemirror/state": "https://unpkg.com/@codemirror/state@6/dist/index.js",
+      "@codemirror/streamparser": "https://unpkg.com/@codemirror/streamparser@6/dist/index.js",
+      "@codemirror/view": "https://unpkg.com/@codemirror/view@6/dist/index.js",
+      "@lezer/common": "https://unpkg.com/@lezer/common@1/dist/index.js",
+      "@lezer/highlight": "https://unpkg.com/@lezer/highlight@1/dist/index.js",
+      "@lezer/lr": "https://unpkg.com/@lezer/lr@1/dist/index.js",
+      "@marijn/find-cluster-break": "https://unpkg.com/@marijn/find-cluster-break@1/src/index.js",
+      "crelt": "https://unpkg.com/crelt@1/index.js",
+      "style-mod": "https://unpkg.com/style-mod@4/src/style-mod.js",
+      "w3c-keyname": "https://unpkg.com/w3c-keyname@2/index.js",
+
+      "@codemirror/lang-javascript": "https://unpkg.com/@codemirror/lang-javascript@6/dist/index.js",
+      "@lezer/javascript": "https://unpkg.com/@lezer/javascript@1/dist/index.js"
+    }
+  }
+</script>
+```
+
+</Tab>
+</Tabs>
+
+然后在应用中注册组件:
+
+```html
 <div id="app">
   <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
@@ -151,6 +211,8 @@ vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vu
 - `vue.esm-browser.prod.js` 包含模板编译器,因此可以使用上面示例中的 DOM 内模板。
 - import map 的最后两项用于 `@codemirror/lang-javascript`。请以同样的方式添加你使用的语言包及其 `@lezer/*` 解析器包。
 - 如需在不使用 Vue 应用的情况下作为自定义元素使用,请参阅 [Web Component](./web-components#通过-cdnjsdelivr使用)。
+- 在 unpkg 上,`codemirror` 固定为 `6.0.2`,因为 `codemirror@6` 会解析到 `6.65.7`,这是一个不含 ESM 文件的 CodeMirror 5 版本。
+- `*.umd.js` 是面向 CommonJS / AMD 加载器的构建,无法通过普通的 `<script>` 标签加载。
 
 ## 下一步
 

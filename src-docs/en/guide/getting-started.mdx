@@ -2,21 +2,38 @@
 description: Install vue-codemirror6, render a minimal editor, and register the component globally.
 ---
 
+import { PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
+
 # Getting Started
 
 ## Installation
 
 Install the component together with `codemirror`:
 
-```sh
-pnpm add vue-codemirror6 codemirror
-```
+<PackageManagerTabs command="install vue-codemirror6 codemirror" />
 
 Language support, linters, and themes are separate packages. Install the ones you need, for example:
 
-```sh
-pnpm add @codemirror/lang-javascript
-```
+<PackageManagerTabs command="install @codemirror/lang-javascript" />
+
+Or let your coding agent do the setup:
+
+<Prompt
+  eyebrow="For your Agent"
+  title="Set up vue-codemirror6"
+  description="Copy this prompt into your coding agent to install and set up the editor."
+  prompt={[
+    'Set up vue-codemirror6 (a CodeMirror 6 component for Vue 3) in this project.',
+    '',
+    '1. Read https://logue.dev/vue-codemirror6/llms.txt and open the pages you need.',
+    '2. Confirm that the project uses Vue 3, and detect its package manager from the lockfile.',
+    '3. Install vue-codemirror6 and codemirror with that package manager.',
+    '4. Install only the @codemirror/lang-* packages for the languages I need. Ask me if it is unclear.',
+    "5. Create an editor component that imports CodeMirror from 'vue-codemirror6', binds the text with v-model, and sets the basic and :language props.",
+    '6. Make sure only one version of @codemirror/state is installed.',
+    "7. Run the project's type check and build, and fix any errors you introduced."
+  ].join('\n')}
+/>
 
 ## Minimal example
 
@@ -91,9 +108,12 @@ After that, `<code-mirror>` can be used in any template without importing it.
 | `vue-codemirror6/wc-auto`                                                      | Same as `vue-codemirror6/wc`, but registers `<code-mirror>` on import.                                      |
 | `vue-codemirror6/umd`, `vue-codemirror6/wc/umd`, `vue-codemirror6/wc-auto/umd` | UMD builds for CommonJS / AMD loaders.                                                                      |
 
-## Using from a CDN (jsDelivr)
+## Using from a CDN \{#using-from-a-cdn-jsdelivr}
 
-vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load the ESM files from jsDelivr through an [import map](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script/type/importmap), and register the component in your app:
+vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load the ESM files from jsDelivr or unpkg through an [import map](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script/type/importmap):
+
+<Tabs groupId="cdn">
+<Tab label="jsDelivr" value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -123,7 +143,47 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
     }
   }
 </script>
+```
 
+</Tab>
+<Tab label="unpkg" value="unpkg">
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "vue-codemirror6": "https://unpkg.com/vue-codemirror6@1/dist/index.es.js",
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js",
+      "codemirror": "https://unpkg.com/codemirror@6.0.2/dist/index.js",
+      "@codemirror/autocomplete": "https://unpkg.com/@codemirror/autocomplete@6/dist/index.js",
+      "@codemirror/commands": "https://unpkg.com/@codemirror/commands@6/dist/index.js",
+      "@codemirror/language": "https://unpkg.com/@codemirror/language@6/dist/index.js",
+      "@codemirror/lint": "https://unpkg.com/@codemirror/lint@6/dist/index.js",
+      "@codemirror/search": "https://unpkg.com/@codemirror/search@6/dist/index.js",
+      "@codemirror/state": "https://unpkg.com/@codemirror/state@6/dist/index.js",
+      "@codemirror/streamparser": "https://unpkg.com/@codemirror/streamparser@6/dist/index.js",
+      "@codemirror/view": "https://unpkg.com/@codemirror/view@6/dist/index.js",
+      "@lezer/common": "https://unpkg.com/@lezer/common@1/dist/index.js",
+      "@lezer/highlight": "https://unpkg.com/@lezer/highlight@1/dist/index.js",
+      "@lezer/lr": "https://unpkg.com/@lezer/lr@1/dist/index.js",
+      "@marijn/find-cluster-break": "https://unpkg.com/@marijn/find-cluster-break@1/src/index.js",
+      "crelt": "https://unpkg.com/crelt@1/index.js",
+      "style-mod": "https://unpkg.com/style-mod@4/src/style-mod.js",
+      "w3c-keyname": "https://unpkg.com/w3c-keyname@2/index.js",
+
+      "@codemirror/lang-javascript": "https://unpkg.com/@codemirror/lang-javascript@6/dist/index.js",
+      "@lezer/javascript": "https://unpkg.com/@lezer/javascript@1/dist/index.js"
+    }
+  }
+</script>
+```
+
+</Tab>
+</Tabs>
+
+Then register the component in your app:
+
+```html
 <div id="app">
   <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
@@ -151,6 +211,8 @@ CodeMirror stops working when two copies of `@codemirror/state` (or other `@code
 - `vue.esm-browser.prod.js` includes the template compiler, so in-DOM templates like the one above work.
 - The last two entries of the import map are for `@codemirror/lang-javascript`. Add the language packages you use, together with their `@lezer/*` parser packages, the same way.
 - To use the editor as a custom element without a Vue app, see [Web Component](./web-components#using-from-a-cdn-jsdelivr).
+- On unpkg, `codemirror` is pinned to `6.0.2` because `codemirror@6` resolves to `6.65.7`, a CodeMirror 5 release without the ESM file.
+- The `*.umd.js` builds are for CommonJS / AMD loaders and cannot be loaded with a plain `<script>` tag.
 
 ## Next steps
 
