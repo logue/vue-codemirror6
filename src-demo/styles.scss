@@ -84,12 +84,12 @@ body {
   gap: var(--cds-spacing-05, 1rem);
   min-height: 3rem; /* 48px */
   padding: var(--cds-spacing-04, 0.75rem) var(--cds-spacing-05, 1rem);
-  background-color: var(--cds-layer-01, #f4f4f4);
   border-top: 1px solid var(--cds-border-subtle-01, #e0e0e0);
-  color: var(--cds-text-secondary, #525252);
+  background-color: var(--cds-layer-01, #f4f4f4);
   font-size: var(--cds-label-01-font-size, 0.75rem);
   line-height: var(--cds-label-01-line-height, 1.33333);
   letter-spacing: var(--cds-label-01-letter-spacing, 0.32px);
+  color: var(--cds-text-secondary, #525252);
 }
 
 // Light-DOM wrapper for the header's global actions. Carbon WC has no element
@@ -153,11 +153,11 @@ cds-header-global-action cds-icon {
 
   :where(:not(pre) > code) {
     @include type.type-style('code-02');
-    font-size: 0.875em;
     padding: 3px 6px;
+    overflow-wrap: break-word;
     border: 1px solid var(--cds-border-strong-02);
     background-color: var(--cds-layer-02);
-    overflow-wrap: break-word;
+    font-size: 0.875em;
   }
 }
 

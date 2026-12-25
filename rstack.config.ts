@@ -277,11 +277,25 @@ define.doc({
   themeConfig: {
     socialLinks: [
       {
+        icon: 'x',
+        mode: 'link',
+        content: 'https://x.com/logue256'
+      },
+      {
         icon: 'github',
         mode: 'link',
         content: packageJson.homepage
+      },
+      {
+        icon: 'npm',
+        mode: 'link',
+        content: `https://www.npmjs.com/package/${packageJson.name}`
       }
-    ]
+    ],
+    footer: {
+      message:
+        '<p>&copy; 2022-2026 by <a href="https://v.logue.dev">Logue</a>.<br />Licensed under the <a href="https://opensource.org/license/mit">MIT License</a>.</p>'
+    }
   },
   builderConfig: {
     plugins: [pluginSass()]
