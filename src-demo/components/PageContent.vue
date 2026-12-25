@@ -14,20 +14,23 @@
   import ReadonlyAndDisabledDemoSrc from './demo/ReadonlyAndDisabledDemo.vue?source';
   import SlotDemo from './demo/SlotDemo.vue';
   import SlotDemoSrc from './demo/SlotDemo.vue?source';
+  import ThemeDemo from './demo/ThemeDemo.vue';
+  import ThemeDemoSrc from './demo/ThemeDemo.vue?source';
 
   defineProps<{
     dark: boolean;
   }>();
 
   /** Tab identifiers, in display order. */
-  type TabId = 'markdown' | 'slot' | 'linter' | 'readonly' | 'keymap';
+  type TabId = 'markdown' | 'slot' | 'linter' | 'readonly' | 'keymap' | 'theme';
 
   const tabs: { id: TabId; label: string }[] = [
     { id: 'markdown', label: 'Markdown' },
     { id: 'slot', label: 'Slot' },
     { id: 'linter', label: 'Linter & Binding' },
     { id: 'readonly', label: 'Readonly & Disabled' },
-    { id: 'keymap', label: 'Key Map' }
+    { id: 'keymap', label: 'Key Map' },
+    { id: 'theme', label: 'Theme' }
   ];
 
   const isTabId = (value: string | null): value is TabId => tabs.some(tab => tab.id === value);
@@ -46,7 +49,8 @@
     slot: SlotDemoSrc.trim(),
     linter: LinterAndCrossBindingDemoSrc.trim(),
     readonly: ReadonlyAndDisabledDemoSrc.trim(),
-    keymap: KeyMapDemoSrc.trim()
+    keymap: KeyMapDemoSrc.trim(),
+    theme: ThemeDemoSrc.trim()
   };
 </script>
 
@@ -308,6 +312,48 @@
         <h3>Source</h3>
         <code-mirror
           :model-value="sources.keymap"
+          basic
+          readonly
+          wrap
+          :dark="dark"
+          :language="vue()"
+        />
+      </cds-column>
+    </cds-grid>
+  </section>
+
+  <section
+    v-else-if="selected === 'theme'"
+    id="panel-theme"
+    class="demo-panel"
+    role="tabpanel"
+    aria-labelledby="tab-theme"
+  >
+    <cds-grid with-row-gap :full-width="isEmbedded">
+      <cds-column sm="4" md="8" lg="16">
+        <h2>Theme</h2>
+        <p>
+          Ready-made themes are CodeMirror extensions, so pass them through the
+          <code>extensions</code>
+          prop. This example uses
+          <cds-link href="https://github.com/logue/fullerene-codemirror" target="_blank">
+            @c60/codemirror-theme
+          </cds-link>
+          , a theme based on the Carbon Design System, and switches between
+          <code>carbonLight</code>
+          and
+          <code>carbonDark</code>
+          to follow the page.
+        </p>
+      </cds-column>
+      <cds-column sm="4" md="8" lg="8">
+        <h3>Demo</h3>
+        <theme-demo :dark="dark" />
+      </cds-column>
+      <cds-column sm="4" md="8" lg="8">
+        <h3>Source</h3>
+        <code-mirror
+          :model-value="sources.theme"
           basic
           readonly
           wrap
