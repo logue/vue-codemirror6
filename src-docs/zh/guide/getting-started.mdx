@@ -4,6 +4,8 @@ description: 安装 vue-codemirror6、渲染最简单的编辑器,以及全局�
 
 import { PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
 
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # 快速开始
 
 ## 安装
@@ -113,7 +115,7 @@ createApp(App).use(CodeMirror).mount('#app');
 vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vue 3)。通过 [import map](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 从 jsDelivr 或 unpkg 加载 ESM 文件:
 
 <Tabs groupId="cdn">
-<Tab label="jsDelivr" value="jsdelivr">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -146,7 +148,7 @@ vue-codemirror6 1.8.0 或更高版本无需打包工具即可使用(仅支持 Vu
 ```
 
 </Tab>
-<Tab label="unpkg" value="unpkg">
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
 
 ```html
 <script type="importmap">

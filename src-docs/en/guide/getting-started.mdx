@@ -4,6 +4,8 @@ description: Install vue-codemirror6, render a minimal editor, and register the 
 
 import { PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
 
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # Getting Started
 
 ## Installation
@@ -113,7 +115,7 @@ After that, `<code-mirror>` can be used in any template without importing it.
 vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load the ESM files from jsDelivr or unpkg through an [import map](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script/type/importmap):
 
 <Tabs groupId="cdn">
-<Tab label="jsDelivr" value="jsdelivr">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -146,7 +148,7 @@ vue-codemirror6 1.8.0 or later can be used without a bundler (Vue 3 only). Load 
 ```
 
 </Tab>
-<Tab label="unpkg" value="unpkg">
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
 
 ```html
 <script type="importmap">

@@ -4,6 +4,8 @@ description: vue-codemirror6 のインストール、最小構成のエディタ
 
 import { PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
 
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # はじめかた
 
 ## インストール
@@ -113,7 +115,7 @@ createApp(App).use(CodeMirror).mount('#app');
 vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 のみ)。jsDelivr または unpkg の ESM ファイルを [import map](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/script/type/importmap) で読み込みます。
 
 <Tabs groupId="cdn">
-<Tab label="jsDelivr" value="jsdelivr">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -146,7 +148,7 @@ vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 
 ```
 
 </Tab>
-<Tab label="unpkg" value="unpkg">
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
 
 ```html
 <script type="importmap">

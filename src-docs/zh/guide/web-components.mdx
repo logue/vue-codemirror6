@@ -2,6 +2,10 @@
 description: 在 Vue 模板之外,将 vue-codemirror6 作为原生自定义元素使用。
 ---
 
+import { Tab, Tabs } from '@rspress/core/theme';
+
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # Web Component
 
 同一组件也以原生自定义元素的形式提供,它使用 Vue 的 [`defineCustomElement`](https://cn.vuejs.org/api/custom-elements.html#definecustomelement) 包装(仅支持 Vue 3)。关于 Vue 自定义元素的行为,请参阅 Vue 文档中的 [Vue 与 Web Components](https://cn.vuejs.org/guide/extras/web-components.html)。
@@ -47,7 +51,8 @@ customElements.define('my-editor', CodeMirrorElement);
 同一个构造函数在一个自定义元素注册表中只能定义一次。请只注册一个标签名,并且不要在同一页面中同时使用 `vue-codemirror6/wc` 和 `vue-codemirror6/wc-auto`;注册第二个标签名会抛出 `NotSupportedError`。
 :::
 
-:::warning 类型定义
+### 类型定义
+
 `vue-codemirror6/wc` 不会向 `HTMLElementTagNameMap` 添加任何内容,请自行声明标签的类型:
 
 ```ts
@@ -60,11 +65,12 @@ declare global {
 }
 ```
 
-:::
+## 通过 CDN 使用 \{#通过-cdnjsdelivr使用}
 
-## 通过 CDN(jsDelivr)使用
+两个入口都可以通过 [import map](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 从 jsDelivr 或 unpkg 加载 ESM 文件,无需打包工具即可使用(需要 1.8.0 或更高版本):
 
-两个入口都可以通过 [import map](https://developer.mozilla.org/zh-CN/docs/Web/HTML/Reference/Elements/script/type/importmap) 从 jsDelivr 加载 ESM 文件,无需打包工具即可使用(需要 1.8.0 或更高版本):
+<Tabs groupId="cdn">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -94,7 +100,47 @@ declare global {
     }
   }
 </script>
+```
 
+</Tab>
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "vue-codemirror6/wc-auto": "https://unpkg.com/vue-codemirror6@1/dist/wc-auto.es.js",
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js",
+      "codemirror": "https://unpkg.com/codemirror@6.0.2/dist/index.js",
+      "@codemirror/autocomplete": "https://unpkg.com/@codemirror/autocomplete@6/dist/index.js",
+      "@codemirror/commands": "https://unpkg.com/@codemirror/commands@6/dist/index.js",
+      "@codemirror/language": "https://unpkg.com/@codemirror/language@6/dist/index.js",
+      "@codemirror/lint": "https://unpkg.com/@codemirror/lint@6/dist/index.js",
+      "@codemirror/search": "https://unpkg.com/@codemirror/search@6/dist/index.js",
+      "@codemirror/state": "https://unpkg.com/@codemirror/state@6/dist/index.js",
+      "@codemirror/streamparser": "https://unpkg.com/@codemirror/streamparser@6/dist/index.js",
+      "@codemirror/view": "https://unpkg.com/@codemirror/view@6/dist/index.js",
+      "@lezer/common": "https://unpkg.com/@lezer/common@1/dist/index.js",
+      "@lezer/highlight": "https://unpkg.com/@lezer/highlight@1/dist/index.js",
+      "@lezer/lr": "https://unpkg.com/@lezer/lr@1/dist/index.js",
+      "@marijn/find-cluster-break": "https://unpkg.com/@marijn/find-cluster-break@1/src/index.js",
+      "crelt": "https://unpkg.com/crelt@1/index.js",
+      "style-mod": "https://unpkg.com/style-mod@4/src/style-mod.js",
+      "w3c-keyname": "https://unpkg.com/w3c-keyname@2/index.js",
+
+      "@codemirror/lang-javascript": "https://unpkg.com/@codemirror/lang-javascript@6/dist/index.js",
+      "@lezer/javascript": "https://unpkg.com/@lezer/javascript@1/dist/index.js"
+    }
+  }
+</script>
+```
+
+</Tab>
+</Tabs>
+
+然后放置元素并设置其属性:
+
+```html
 <code-mirror></code-mirror>
 
 <script type="module">
@@ -113,7 +159,8 @@ declare global {
 :::
 
 - 最后两项用于 `@codemirror/lang-javascript`。请以同样的方式添加你使用的语言包及其 `@lezer/*` 解析器包。
-- 如需使用自定义标签名,请改为映射 `"vue-codemirror6/wc": "https://cdn.jsdelivr.net/npm/vue-codemirror6@1/dist/wc.es.js"` 并调用 `register()`。
+- 如需使用自定义标签名,请将 `vue-codemirror6/wc-auto` 条目改为 `vue-codemirror6/wc`,将文件名改为 `wc.es.js`,并调用 `register()`。
+- 在 unpkg 上,`codemirror` 固定为 `6.0.2`,因为 `codemirror@6` 会解析到 `6.65.7`,这是一个不含 ESM 文件的 CodeMirror 5 版本。
 - `*.umd.js` 构建(`vue-codemirror6/umd`、`vue-codemirror6/wc/umd`、`vue-codemirror6/wc-auto/umd`)用于 CommonJS / AMD 加载器,无法通过普通的 `<script>` 标签加载。
 
 ## 补充说明

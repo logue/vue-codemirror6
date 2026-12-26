@@ -2,6 +2,10 @@
 description: vue-codemirror6 を Vue のテンプレート以外でネイティブのカスタム要素として使う方法を説明します。
 ---
 
+import { Tab, Tabs } from '@rspress/core/theme';
+
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # Web Component
 
 同じコンポーネントを、Vue の [`defineCustomElement`](https://ja.vuejs.org/api/custom-elements.html#definecustomelement) でラップしたネイティブのカスタム要素としても提供しています(Vue 3 のみ)。Vue のカスタム要素の動作については、Vue のドキュメントの [Vue と Web コンポーネント](https://ja.vuejs.org/guide/extras/web-components.html) を参照してください。
@@ -47,7 +51,8 @@ customElements.define('my-editor', CodeMirrorElement);
 同じコンストラクタは、1 つのカスタム要素レジストリに一度しか登録できません。登録するタグ名は 1 つにし、同じページで `vue-codemirror6/wc` と `vue-codemirror6/wc-auto` を併用しないでください。2 つ目のタグ名を登録しようとすると `NotSupportedError` になります。
 :::
 
-:::warning 型定義
+### 型定義
+
 `vue-codemirror6/wc` は `HTMLElementTagNameMap` に何も追加しません。タグの型は自分で宣言してください。
 
 ```ts
@@ -60,11 +65,12 @@ declare global {
 }
 ```
 
-:::
+## CDN から使う \{#cdnjsdelivrから使う}
 
-## CDN(jsDelivr)から使う
+どちらのエントリポイントも、jsDelivr または unpkg の ESM ファイルを [import map](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/script/type/importmap) で読み込めば、バンドラーなしで使えます(バージョン 1.8.0 以降)。
 
-どちらのエントリポイントも、jsDelivr の ESM ファイルを [import map](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/script/type/importmap) で読み込めば、バンドラーなしで使えます(バージョン 1.8.0 以降)。
+<Tabs groupId="cdn">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -94,7 +100,47 @@ declare global {
     }
   }
 </script>
+```
 
+</Tab>
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "vue-codemirror6/wc-auto": "https://unpkg.com/vue-codemirror6@1/dist/wc-auto.es.js",
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js",
+      "codemirror": "https://unpkg.com/codemirror@6.0.2/dist/index.js",
+      "@codemirror/autocomplete": "https://unpkg.com/@codemirror/autocomplete@6/dist/index.js",
+      "@codemirror/commands": "https://unpkg.com/@codemirror/commands@6/dist/index.js",
+      "@codemirror/language": "https://unpkg.com/@codemirror/language@6/dist/index.js",
+      "@codemirror/lint": "https://unpkg.com/@codemirror/lint@6/dist/index.js",
+      "@codemirror/search": "https://unpkg.com/@codemirror/search@6/dist/index.js",
+      "@codemirror/state": "https://unpkg.com/@codemirror/state@6/dist/index.js",
+      "@codemirror/streamparser": "https://unpkg.com/@codemirror/streamparser@6/dist/index.js",
+      "@codemirror/view": "https://unpkg.com/@codemirror/view@6/dist/index.js",
+      "@lezer/common": "https://unpkg.com/@lezer/common@1/dist/index.js",
+      "@lezer/highlight": "https://unpkg.com/@lezer/highlight@1/dist/index.js",
+      "@lezer/lr": "https://unpkg.com/@lezer/lr@1/dist/index.js",
+      "@marijn/find-cluster-break": "https://unpkg.com/@marijn/find-cluster-break@1/src/index.js",
+      "crelt": "https://unpkg.com/crelt@1/index.js",
+      "style-mod": "https://unpkg.com/style-mod@4/src/style-mod.js",
+      "w3c-keyname": "https://unpkg.com/w3c-keyname@2/index.js",
+
+      "@codemirror/lang-javascript": "https://unpkg.com/@codemirror/lang-javascript@6/dist/index.js",
+      "@lezer/javascript": "https://unpkg.com/@lezer/javascript@1/dist/index.js"
+    }
+  }
+</script>
+```
+
+</Tab>
+</Tabs>
+
+続いて、要素を配置してプロパティを設定します。
+
+```html
 <code-mirror></code-mirror>
 
 <script type="module">
@@ -113,7 +159,8 @@ declare global {
 :::
 
 - 最後の 2 行は `@codemirror/lang-javascript` 用です。使う言語パッケージと、その `@lezer/*` パーサーも同じように追加してください。
-- 任意のタグ名を使う場合は、代わりに `"vue-codemirror6/wc": "https://cdn.jsdelivr.net/npm/vue-codemirror6@1/dist/wc.es.js"` を登録して `register()` を呼んでください。
+- 任意のタグ名を使う場合は、`vue-codemirror6/wc-auto` の行を `vue-codemirror6/wc` に、ファイル名を `wc.es.js` に変えて、`register()` を呼んでください。
+- unpkg で `codemirror` を `6.0.2` に固定しているのは、`codemirror@6` が ESM ファイルを含まない CodeMirror 5 系の `6.65.7` に解決されるためです。
 - `*.umd.js`(`vue-codemirror6/umd`、`vue-codemirror6/wc/umd`、`vue-codemirror6/wc-auto/umd`)は CommonJS / AMD ローダー向けで、通常の `<script>` タグでは読み込めません。
 
 ## 補足
