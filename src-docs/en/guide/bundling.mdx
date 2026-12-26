@@ -2,27 +2,39 @@
 description: Tips for keeping CodeMirror out of your main bundle when building an application that uses vue-codemirror6.
 ---
 
+import { Tab, Tabs } from '@rspress/core/theme';
+
 # Bundling Tips
 
 CodeMirror and its language packages are relatively large. Splitting them into their own chunks keeps your main bundle small and lets browsers cache the editor separately.
 
-## Vite
+## Splitting chunks
 
-```ts
-// vite.config.ts
+<Tabs groupId="bundler">
+<Tab label="Vite" value="vite">
+
+```ts filename="vite.config.ts"
+// Vite 8 or later
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          codemirror: ['vue-codemirror6'],
-          'codemirror-lang': [
-            // Add the languages you use.
-            '@codemirror/lang-html',
-            '@codemirror/lang-javascript',
-            '@codemirror/lang-markdown'
+        codeSplitting: {
+          groups: [
+            {
+              // CodeMirror itself
+              name: 'codemirror',
+              test: /node_modules[\\/](codemirror|@codemirror[\\/](?!lang-))/,
+              priority: 2
+            },
+            {
+              // Language packages and their parsers
+              name: 'codemirror-lang',
+              test: /node_modules[\\/]@(codemirror|lezer)[\\/]/,
+              priority: 1
+            }
           ]
         }
       }
@@ -31,10 +43,10 @@ export default defineConfig({
 });
 ```
 
-## Rsbuild
+</Tab>
+<Tab label="Rsbuild" value="rsbuild">
 
-```ts
-// rsbuild.config.ts
+```ts filename="rsbuild.config.ts"
 import { defineConfig } from '@rsbuild/core';
 
 export default defineConfig({
@@ -49,6 +61,9 @@ export default defineConfig({
   }
 });
 ```
+
+</Tab>
+</Tabs>
 
 ## Lazy loading
 

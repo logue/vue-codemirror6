@@ -2,27 +2,39 @@
 description: vue-codemirror6 を使うアプリケーションで、CodeMirror をメインのバンドルから分離するためのヒントです。
 ---
 
+import { Tab, Tabs } from '@rspress/core/theme';
+
 # バンドルのヒント
 
 CodeMirror と言語パッケージは比較的サイズが大きいです。別のチャンクに分けると、メインのバンドルを小さく保てるうえ、ブラウザがエディタ部分を個別にキャッシュできます。
 
-## Vite
+## チャンクの分割
 
-```ts
-// vite.config.ts
+<Tabs groupId="bundler">
+<Tab label="Vite" value="vite">
+
+```ts filename="vite.config.ts"
+// Vite 8 以降
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          codemirror: ['vue-codemirror6'],
-          'codemirror-lang': [
-            // 使う言語を追加してください。
-            '@codemirror/lang-html',
-            '@codemirror/lang-javascript',
-            '@codemirror/lang-markdown'
+        codeSplitting: {
+          groups: [
+            {
+              // CodeMirror 本体
+              name: 'codemirror',
+              test: /node_modules[\\/](codemirror|@codemirror[\\/](?!lang-))/,
+              priority: 2
+            },
+            {
+              // 言語パッケージとそのパーサー
+              name: 'codemirror-lang',
+              test: /node_modules[\\/]@(codemirror|lezer)[\\/]/,
+              priority: 1
+            }
           ]
         }
       }
@@ -31,10 +43,10 @@ export default defineConfig({
 });
 ```
 
-## Rsbuild
+</Tab>
+<Tab label="Rsbuild" value="rsbuild">
 
-```ts
-// rsbuild.config.ts
+```ts filename="rsbuild.config.ts"
 import { defineConfig } from '@rsbuild/core';
 
 export default defineConfig({
@@ -49,6 +61,9 @@ export default defineConfig({
   }
 });
 ```
+
+</Tab>
+</Tabs>
 
 ## 遅延読み込み
 

@@ -2,21 +2,40 @@
 description: vue-codemirror6 のインストール、最小構成のエディタの表示、グローバル登録の方法を説明します。
 ---
 
+import { PackageManagerTabs, Prompt, Tab, Tabs } from '@rspress/core/theme';
+
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # はじめかた
 
 ## インストール
 
 コンポーネントと `codemirror` をあわせてインストールします。
 
-```sh
-pnpm add vue-codemirror6 codemirror
-```
+<PackageManagerTabs command="install vue-codemirror6 codemirror" />
 
 言語サポート、リンター、テーマはそれぞれ別のパッケージです。必要なものをインストールしてください。
 
-```sh
-pnpm add @codemirror/lang-javascript
-```
+<PackageManagerTabs command="install @codemirror/lang-javascript" />
+
+コーディングエージェントにセットアップを任せることもできます。
+
+<Prompt
+  eyebrow="AI エージェント向け"
+  title="vue-codemirror6 をセットアップする"
+  description="このプロンプトをコーディングエージェントに渡すと、インストールと初期設定を任せられます。"
+  prompt={[
+    'このプロジェクトに vue-codemirror6(Vue 3 用の CodeMirror 6 コンポーネント)をセットアップしてください。',
+    '',
+    '1. https://logue.dev/vue-codemirror6/llms.txt を読み、必要なページを参照する。',
+    '2. プロジェクトが Vue 3 を使っていることを確認し、ロックファイルからパッケージマネージャーを判別する。',
+    '3. そのパッケージマネージャーで vue-codemirror6 と codemirror をインストールする。',
+    '4. 必要な言語の @codemirror/lang-* パッケージだけをインストールする。どの言語が必要か不明なら質問する。',
+    "5. 'vue-codemirror6' から CodeMirror を import し、v-model でテキストをバインドして、basic と :language を指定したエディタコンポーネントを作成する。",
+    '6. @codemirror/state が 1 つのバージョンだけインストールされていることを確認する。',
+    '7. プロジェクトの型チェックとビルドを実行し、自分の変更で生じたエラーを修正する。'
+  ].join('\n')}
+/>
 
 ## 最小構成の例
 
@@ -91,9 +110,12 @@ createApp(App).use(CodeMirror).mount('#app');
 | `vue-codemirror6/wc-auto`                                                      | `vue-codemirror6/wc` と同じだが、import 時に `<code-mirror>` を登録する                                   |
 | `vue-codemirror6/umd`、`vue-codemirror6/wc/umd`、`vue-codemirror6/wc-auto/umd` | CommonJS / AMD ローダー向けの UMD ビルド                                                                  |
 
-## CDN(jsDelivr)から使う
+## CDN から使う \{#cdnjsdelivrから使う}
 
-vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 のみ)。jsDelivr の ESM ファイルを [import map](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/script/type/importmap) で読み込み、アプリにコンポーネントを登録します。
+vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 のみ)。jsDelivr または unpkg の ESM ファイルを [import map](https://developer.mozilla.org/ja/docs/Web/HTML/Reference/Elements/script/type/importmap) で読み込みます。
+
+<Tabs groupId="cdn">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -123,7 +145,47 @@ vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 
     }
   }
 </script>
+```
 
+</Tab>
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "vue-codemirror6": "https://unpkg.com/vue-codemirror6@1/dist/index.es.js",
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js",
+      "codemirror": "https://unpkg.com/codemirror@6.0.2/dist/index.js",
+      "@codemirror/autocomplete": "https://unpkg.com/@codemirror/autocomplete@6/dist/index.js",
+      "@codemirror/commands": "https://unpkg.com/@codemirror/commands@6/dist/index.js",
+      "@codemirror/language": "https://unpkg.com/@codemirror/language@6/dist/index.js",
+      "@codemirror/lint": "https://unpkg.com/@codemirror/lint@6/dist/index.js",
+      "@codemirror/search": "https://unpkg.com/@codemirror/search@6/dist/index.js",
+      "@codemirror/state": "https://unpkg.com/@codemirror/state@6/dist/index.js",
+      "@codemirror/streamparser": "https://unpkg.com/@codemirror/streamparser@6/dist/index.js",
+      "@codemirror/view": "https://unpkg.com/@codemirror/view@6/dist/index.js",
+      "@lezer/common": "https://unpkg.com/@lezer/common@1/dist/index.js",
+      "@lezer/highlight": "https://unpkg.com/@lezer/highlight@1/dist/index.js",
+      "@lezer/lr": "https://unpkg.com/@lezer/lr@1/dist/index.js",
+      "@marijn/find-cluster-break": "https://unpkg.com/@marijn/find-cluster-break@1/src/index.js",
+      "crelt": "https://unpkg.com/crelt@1/index.js",
+      "style-mod": "https://unpkg.com/style-mod@4/src/style-mod.js",
+      "w3c-keyname": "https://unpkg.com/w3c-keyname@2/index.js",
+
+      "@codemirror/lang-javascript": "https://unpkg.com/@codemirror/lang-javascript@6/dist/index.js",
+      "@lezer/javascript": "https://unpkg.com/@lezer/javascript@1/dist/index.js"
+    }
+  }
+</script>
+```
+
+</Tab>
+</Tabs>
+
+続いて、アプリにコンポーネントを登録します。
+
+```html
 <div id="app">
   <code-mirror v-model="value" basic :language="language"></code-mirror>
 </div>
@@ -151,6 +213,8 @@ vue-codemirror6 1.8.0 以降は、バンドラーなしでも使えます(Vue 3 
 - `vue.esm-browser.prod.js` にはテンプレートコンパイラが含まれているので、上の例のような DOM 内テンプレートが使えます。
 - import map の最後の 2 行は `@codemirror/lang-javascript` 用です。使う言語パッケージと、その `@lezer/*` パーサーも同じように追加してください。
 - Vue アプリを使わずにカスタム要素として使う場合は [Web Component](./web-components#cdnjsdelivrから使う) を参照してください。
+- unpkg で `codemirror` を `6.0.2` に固定しているのは、`codemirror@6` が ESM ファイルを含まない CodeMirror 5 系の `6.65.7` に解決されるためです。
+- `*.umd.js` は CommonJS / AMD ローダー向けのビルドなので、通常の `<script>` タグでは読み込めません。
 
 ## 次のステップ
 

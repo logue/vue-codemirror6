@@ -2,6 +2,10 @@
 description: Use vue-codemirror6 as a native custom element outside of Vue templates.
 ---
 
+import { Tab, Tabs } from '@rspress/core/theme';
+
+import { CdnLabel } from '../../components/CdnLabel.tsx';
+
 # Web Component
 
 The same component is also available as a native custom element, wrapped with Vue's [`defineCustomElement`](https://vuejs.org/api/custom-elements.html#definecustomelement) (Vue 3 only). See [Vue and Web Components](https://vuejs.org/guide/extras/web-components.html) in the Vue documentation for how Vue custom elements behave.
@@ -47,7 +51,8 @@ customElements.define('my-editor', CodeMirrorElement);
 A constructor can only be defined once per custom element registry. Register a single tag name, and do not combine `vue-codemirror6/wc` with `vue-codemirror6/wc-auto` on the same page; defining a second tag name throws `NotSupportedError`.
 :::
 
-:::warning Type definitions
+### Type definitions
+
 `vue-codemirror6/wc` does not add anything to `HTMLElementTagNameMap`, so declare the type of your tag yourself:
 
 ```ts
@@ -60,11 +65,12 @@ declare global {
 }
 ```
 
-:::
+## Using from a CDN \{#using-from-a-cdn-jsdelivr}
 
-## Using from a CDN (jsDelivr)
+Both entries can be used without a bundler by loading the ESM files from jsDelivr or unpkg through an [import map](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script/type/importmap) (version 1.8.0 or later):
 
-Both entries can be used without a bundler by loading the ESM files from jsDelivr through an [import map](https://developer.mozilla.org/docs/Web/HTML/Reference/Elements/script/type/importmap) (version 1.8.0 or later):
+<Tabs groupId="cdn">
+<Tab label={<CdnLabel name="jsdelivr" />} value="jsdelivr">
 
 ```html
 <script type="importmap">
@@ -94,7 +100,47 @@ Both entries can be used without a bundler by loading the ESM files from jsDeliv
     }
   }
 </script>
+```
 
+</Tab>
+<Tab label={<CdnLabel name="unpkg" />} value="unpkg">
+
+```html
+<script type="importmap">
+  {
+    "imports": {
+      "vue-codemirror6/wc-auto": "https://unpkg.com/vue-codemirror6@1/dist/wc-auto.es.js",
+      "vue": "https://unpkg.com/vue@3/dist/vue.esm-browser.prod.js",
+      "codemirror": "https://unpkg.com/codemirror@6.0.2/dist/index.js",
+      "@codemirror/autocomplete": "https://unpkg.com/@codemirror/autocomplete@6/dist/index.js",
+      "@codemirror/commands": "https://unpkg.com/@codemirror/commands@6/dist/index.js",
+      "@codemirror/language": "https://unpkg.com/@codemirror/language@6/dist/index.js",
+      "@codemirror/lint": "https://unpkg.com/@codemirror/lint@6/dist/index.js",
+      "@codemirror/search": "https://unpkg.com/@codemirror/search@6/dist/index.js",
+      "@codemirror/state": "https://unpkg.com/@codemirror/state@6/dist/index.js",
+      "@codemirror/streamparser": "https://unpkg.com/@codemirror/streamparser@6/dist/index.js",
+      "@codemirror/view": "https://unpkg.com/@codemirror/view@6/dist/index.js",
+      "@lezer/common": "https://unpkg.com/@lezer/common@1/dist/index.js",
+      "@lezer/highlight": "https://unpkg.com/@lezer/highlight@1/dist/index.js",
+      "@lezer/lr": "https://unpkg.com/@lezer/lr@1/dist/index.js",
+      "@marijn/find-cluster-break": "https://unpkg.com/@marijn/find-cluster-break@1/src/index.js",
+      "crelt": "https://unpkg.com/crelt@1/index.js",
+      "style-mod": "https://unpkg.com/style-mod@4/src/style-mod.js",
+      "w3c-keyname": "https://unpkg.com/w3c-keyname@2/index.js",
+
+      "@codemirror/lang-javascript": "https://unpkg.com/@codemirror/lang-javascript@6/dist/index.js",
+      "@lezer/javascript": "https://unpkg.com/@lezer/javascript@1/dist/index.js"
+    }
+  }
+</script>
+```
+
+</Tab>
+</Tabs>
+
+Then place the element and set its properties:
+
+```html
 <code-mirror></code-mirror>
 
 <script type="module">
@@ -113,7 +159,8 @@ CodeMirror stops working when two copies of `@codemirror/state` (or other `@code
 :::
 
 - The last two entries are for `@codemirror/lang-javascript`. Add the language packages you use, together with their `@lezer/*` parser packages, the same way.
-- To use your own tag name, map `"vue-codemirror6/wc": "https://cdn.jsdelivr.net/npm/vue-codemirror6@1/dist/wc.es.js"` instead and call `register()`.
+- To use your own tag name, replace the `vue-codemirror6/wc-auto` entry with `vue-codemirror6/wc`, change its file name to `wc.es.js`, and call `register()`.
+- On unpkg, `codemirror` is pinned to `6.0.2` because `codemirror@6` resolves to `6.65.7`, a CodeMirror 5 release without the ESM file.
 - The `*.umd.js` builds (`vue-codemirror6/umd`, `vue-codemirror6/wc/umd`, `vue-codemirror6/wc-auto/umd`) are for CommonJS / AMD loaders and cannot be loaded with a plain `<script>` tag.
 
 ## Notes

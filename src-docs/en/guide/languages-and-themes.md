@@ -162,7 +162,7 @@ Ready-made themes are usually distributed as extensions. Add them through `exten
 </template>
 ```
 
-Examples: [`@codemirror/theme-one-dark`](https://github.com/codemirror/theme-one-dark), [`@uiw/codemirror-themes`](https://github.com/uiwjs/react-codemirror/tree/master/themes), [`codemirror6-bootstrap-theme`](https://github.com/logue/codemirror6-bootstrap-theme).
+Examples: [`@codemirror/theme-one-dark`](https://github.com/codemirror/theme-one-dark), [`@uiw/codemirror-themes`](https://github.com/uiwjs/react-codemirror/tree/master/themes), [`@c60/codemirror-theme`](https://github.com/logue/fullerene-codemirror).
 
 ## Other extensions
 

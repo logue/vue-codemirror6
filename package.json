@@ -113,6 +113,7 @@
     "prepare": "rs hooks"
   },
   "devDependencies": {
+    "@c60/codemirror-theme": "^0.2.0",
     "@c60/rspress": "^0.3.0",
     "@carbon/icons": "^11.94.0",
     "@carbon/styles": "^1.122.0",
