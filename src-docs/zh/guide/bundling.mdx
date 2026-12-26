@@ -2,27 +2,39 @@
 description: 构建使用 vue-codemirror6 的应用时,将 CodeMirror 从主包中拆分出来的技巧。
 ---
 
+import { Tab, Tabs } from '@rspress/core/theme';
+
 # 打包建议
 
 CodeMirror 及其语言包体积相对较大。将它们拆分为独立的 chunk,可以减小主包体积,并让浏览器单独缓存编辑器部分。
 
-## Vite
+## 拆分 chunk
 
-```ts
-// vite.config.ts
+<Tabs groupId="bundler">
+<Tab label="Vite" value="vite">
+
+```ts filename="vite.config.ts"
+// Vite 8 或更高版本
 import { defineConfig } from 'vite';
 
 export default defineConfig({
   build: {
-    rollupOptions: {
+    rolldownOptions: {
       output: {
-        manualChunks: {
-          codemirror: ['vue-codemirror6'],
-          'codemirror-lang': [
-            // 按需添加使用的语言。
-            '@codemirror/lang-html',
-            '@codemirror/lang-javascript',
-            '@codemirror/lang-markdown'
+        codeSplitting: {
+          groups: [
+            {
+              // CodeMirror 本体
+              name: 'codemirror',
+              test: /node_modules[\\/](codemirror|@codemirror[\\/](?!lang-))/,
+              priority: 2
+            },
+            {
+              // 语言包及其解析器
+              name: 'codemirror-lang',
+              test: /node_modules[\\/]@(codemirror|lezer)[\\/]/,
+              priority: 1
+            }
           ]
         }
       }
@@ -31,10 +43,10 @@ export default defineConfig({
 });
 ```
 
-## Rsbuild
+</Tab>
+<Tab label="Rsbuild" value="rsbuild">
 
-```ts
-// rsbuild.config.ts
+```ts filename="rsbuild.config.ts"
 import { defineConfig } from '@rsbuild/core';
 
 export default defineConfig({
@@ -49,6 +61,9 @@ export default defineConfig({
   }
 });
 ```
+
+</Tab>
+</Tabs>
 
 ## 懒加载
 
