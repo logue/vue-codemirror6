@@ -114,7 +114,7 @@
   },
   "devDependencies": {
     "@c60/codemirror-theme": "^0.2.0",
-    "@c60/rspress": "^0.3.0",
+    "@c60/rspress": "^0.4.0",
     "@carbon/icons": "^11.94.0",
     "@carbon/styles": "^1.122.0",
     "@carbon/type": "^11.73.0",
@@ -154,17 +154,17 @@
     "eslint-linter-browserify": "^10.17.0",
     "happy-dom": "^21.0.4",
     "npm-run-all2": "^9.1.0",
-    "prettier-plugin-yaml": "^1.4.3",
+    "prettier-plugin-yaml": "^1.5.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
-    "rimraf": "^6.1.6",
+    "rimraf": "^6.1.7",
     "rstack": "^0.10.3",
     "taze": "^21.4.0",
     "typescript": "^7.1.2",
     "vize": "^0.935.0",
     "vue": "^3.5.48",
     "vue-eslint-parser": "^10.5.1",
-    "vue-markdown-wasm": "^1.0.1"
+    "vue-markdown-wasm": "^2.0.0"
   },
   "peerDependencies": {
     "@codemirror/autocomplete": "^6.0.0",
@@ -178,5 +178,5 @@
     "style-mod": "^4.0.0",
     "vue": "^3.5.0"
   },
-  "packageManager": "pnpm@12.30.1"
+  "packageManager": "pnpm@12.31.0"
 }
